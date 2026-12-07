@@ -28,7 +28,12 @@ export const PROJECT_TYPES = [
 
 export function catLabel(v) { const f = TASK_CATS.find((c) => c.v === v); return f ? f.l : (v || 'General'); }
 export function prioLabel(v) { const f = PRIORITIES.find((c) => c.v === v); return f ? f.l : 'Medium'; }
-export function typeLabel(v) { const f = EVENT_TYPES.find((c) => c.v === v); return f ? f.l : 'Event'; }
+export function typeLabel(v) {
+  if (v === 'task') return 'Task';
+  if (v === 'project') return 'Project deadline';
+  const f = EVENT_TYPES.find((c) => c.v === v);
+  return f ? f.l : 'Event';
+}
 export function projectTitle(id) { const p = id ? store.byId('projects', id) : null; return p ? p.title : ''; }
 
 export function projectTasks(id) { return store.list('tasks').filter((t) => t.projectId === id); }
@@ -70,6 +75,10 @@ export function deadlines() {
   store.list('events').forEach((e) => {
     if (!['submission', 'exam', 'critique', 'milestone'].includes(e.type) || !e.date) return;
     out.push({ kind: e.type, id: e.id, title: e.title, due: e.date, projectId: e.projectId, time: e.time, route: 'calendar', pct: null });
+  });
+  store.list('tasks').forEach((t) => {
+    if (!t.due || t.status === 'done') return;
+    out.push({ kind: 'task', id: t.id, title: t.title, due: t.due, projectId: t.projectId, route: 'tasks', pct: null });
   });
   store.list('projects').forEach((p) => {
     if (!p.due || p.status === 'archived' || p.status === 'complete') return;

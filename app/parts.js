@@ -1,7 +1,7 @@
 /* Archi Desk — reusable pieces: task rows, task and event forms. */
 import * as store from './store.js';
 import * as model from './model.js';
-import { esc, icon, openSheet, closeSheet, toast, confirmSheet, sheetHead, relativeDay, fmtDate, today, uid, hours } from './ui.js';
+import { esc, icon, openSheet, closeSheet, toast, confirmSheet, sheetHead, relativeDay, fmtDate, today, uid, hours, seg } from './ui.js';
 import { openForm, projectOptions } from './forms.js';
 
 export function taskRow(t, opts = {}) {
@@ -12,12 +12,13 @@ export function taskRow(t, opts = {}) {
   meta.push(esc(model.catLabel(t.category)));
   if (t.estMin) meta.push(hours(t.estMin));
   if (t.due && opts.showDue) meta.push(relativeDay(t.due));
+  const metaHTML = seg.apply(null, meta);
   const prio = t.priority === 'high' ? '<span class="chip terra">High</span>' : '';
   return '<div class="li' + (done ? ' done' : '') + '" data-task="' + t.id + '">' +
     '<label class="row" style="align-items:flex-start;gap:10px;flex:1;min-width:0;cursor:pointer">' +
     '<input type="checkbox" data-toggle-task="' + t.id + '"' + (done ? ' checked' : '') + ' aria-label="Mark done" style="width:20px;height:20px;margin-top:2px;accent-color:var(--ink)">' +
     '<span class="body"><span class="ttl">' + esc(t.title) + '</span>' +
-    '<span class="meta">' + meta.join('<span>·</span>') + prio + '</span></span></label>' +
+    '<span class="meta">' + metaHTML + prio + '</span></span></label>' +
     '<span class="act">' +
     (!done ? '<button class="mini-btn" type="button" data-start-task="' + t.id + '" aria-label="Start focus on this task" title="Start focus">' + icon('play') + '</button>' : '') +
     '<button class="mini-btn" type="button" data-edit-task="' + t.id + '" aria-label="Edit task">' + icon('edit') + '</button>' +
@@ -120,8 +121,7 @@ export function deadlineRow(d, opts = {}) {
   const tone = u.level === 'hot' ? 'terra' : u.level === 'mid' ? 'sand' : 'olive';
   return '<div class="li" data-dl="' + d.id + '">' +
     '<span class="body"><span class="ttl">' + esc(d.title) + '</span>' +
-    '<span class="meta"><span>' + esc(fmtDate(d.due, { long: true })) + '</span>' +
-    (d.course ? '<span>· ' + esc(d.course) + '</span>' : '') +
+    '<span class="meta">' + seg(esc(fmtDate(d.due, { long: true })), d.course ? esc(d.course) : '') +
     '<span class="chip ' + tone + '">' + esc(u.days < 0 ? 'Overdue' : (u.days === 0 ? 'Today' : u.days + ' days')) + '</span>' +
     (d.pct != null ? '<span class="dim">' + d.pct + '% ready</span>' : '') +
     '</span></span></div>';

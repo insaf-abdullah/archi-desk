@@ -94,7 +94,13 @@ export function render() {
   applyTheme();
   if (!store.state.settings.onboarded && name !== 'onboarding') { location.hash = '#/onboarding'; return; }
   const route = ROUTES[name];
-  const view = $('#view');
+  let view = $('#view');
+  if (view) {
+    // replace the node so per-view click listeners from the previous render are dropped
+    const fresh = view.cloneNode(false);
+    view.replaceWith(fresh);
+    view = fresh;
+  }
   rendering = true;
   try {
     const html = route.mod.render(name, param);

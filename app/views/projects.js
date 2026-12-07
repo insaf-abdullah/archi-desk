@@ -1,7 +1,7 @@
 /* Archi Desk — Projects: phases, board, timeline, notes. */
 import * as store from '../store.js';
 import * as model from '../model.js';
-import { esc, icon, today, fmtDate, daysBetween, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours, relativeDay, ratio } from '../ui.js';
+import { esc, icon, today, fmtDate, daysBetween, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours, relativeDay, ratio, arNum, seg } from '../ui.js';
 import { openForm } from '../forms.js';
 import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from '../parts.js';
 import { go, refresh } from '../app.js';
@@ -29,14 +29,24 @@ export function render(name, param) {
   return projectList();
 }
 
+const AR = () => store.state.settings.lang === 'ar';
+const dayChip = (u) => u.days < 0 ? (AR() ? '\u0645\u062a\u0623\u062e\u0631' : 'Overdue')
+  : u.days === 0 ? (AR() ? '\u0627\u0644\u064a\u0648\u0645' : 'Due today')
+  : (AR() ? arNum(u.days) + ' \u0623\u064a\u0627\u0645' : u.days + 'd');
+
 function projectList() {
   const f = store.state.filters.projects || 'active';
   const all = store.list('projects');
-  const rows = all.filter((p) => (f === 'all' ? p.status !== 'archived' : p.status === f));
+  const fp = model.focusProject();
+  const rank = (p) => (fp && p.id === fp.id ? 0 : 1);
+  const rows = all.filter((p) => (f === 'all' ? p.status !== 'archived' : p.status === f))
+    .sort((a, b) => rank(a) - rank(b) || String(a.due || '9999').localeCompare(String(b.due || '9999')));
   const active = all.filter((p) => p.status === 'active');
   return '<div class="page-head"><p class="eyebrow">Projects</p>' +
-    '<h1 class="page-title">The <em>work</em> itself</h1>' +
-    '<p class="page-sub">' + active.length + ' active · ' + all.length + ' total. Phases, tasks, critiques and documentation live inside each project.</p></div>' +
+    '<h1 class="page-title">' + (AR() ? 'مشاريع <em>الفصل</em>' : 'Projects <em>this term</em>') + '</h1>' +
+    '<p class="page-sub">' + (AR()
+      ? seg(arNum(active.length) + ' نشط', arNum(all.length) + ' الإجمالي') + ' مشروعًا هذا الفصل. المراحل والمهام والملاحظات والتوثيق داخل كل مشروع.'
+      : active.length + ' active \u00b7 ' + all.length + ' total. Phases, tasks, critiques and documentation live inside each project.') + '</p></div>' +
     '<div class="spread" style="margin-bottom:12px">' +
       '<div class="pill-row">' + [{ v: 'active', l: 'Active' }, { v: 'paused', l: 'Paused' }, { v: 'complete', l: 'Complete' }, { v: 'all', l: 'All' }].map((x) =>
         '<button class="chip' + (f === x.v ? ' on' : '') + '" type="button" data-pfilter="' + x.v + '">' + esc(x.l) + '</button>').join('') + '</div>' +
@@ -48,11 +58,13 @@ function projectList() {
           const u = p.due ? model.urgencyOf(p.due) : null;
           return '<div class="card card-link" data-open-project="' + p.id + '">' +
             '<div class="spread"><span class="tag">' + esc((model.PROJECT_TYPES.find((t) => t.v === p.type) || { l: 'Project' }).l) + '</span>' +
-            (u ? '<span class="chip ' + (u.level === 'hot' ? 'terra' : u.level === 'mid' ? 'sand' : 'olive') + '">' + esc(u.days < 0 ? 'Overdue' : u.days === 0 ? 'Due today' : u.days + 'd') + '</span>' : '') + '</div>' +
+            (u ? '<span class="chip ' + (u.level === 'hot' ? 'terra' : u.level === 'mid' ? 'sand' : 'olive') + '">' + esc(dayChip(u)) + '</span>' : '') + '</div>' +
             '<h3 style="margin:7px 0 2px">' + esc(p.title) + '</h3>' +
-            '<div class="tiny dim">' + esc(p.course || 'No course') + (p.due ? ' · ' + esc(fmtDate(p.due)) : '') + '</div>' +
+            '<div class="tiny dim">' + seg(esc(p.course || (AR() ? 'بلا مقرر' : 'No course')), p.due ? esc(fmtDate(p.due, { dayMonthYear: true })) : '') + '</div>' +
             '<div class="bar ' + (pr.pct >= 70 ? 'olive' : pr.pct >= 35 ? '' : 'terra') + '" style="margin-top:11px"><i style="width:' + pr.pct + '%"></i></div>' +
-            '<div class="kv tiny dim" style="margin-top:4px"><span>' + pr.pct + '% · ' + ratio(pr.done || 0, pr.tasks || 0) + ' tasks</span>' +
+            '<div class="kv tiny dim" style="margin-top:4px"><span class="numline">' + (AR()
+              ? seg(arNum(pr.pct) + '\u066a', ratio(pr.done || 0, pr.tasks || 0) + ' \u0645\u0647\u0627\u0645')
+              : '<span>' + pr.pct + '% \u00b7 ' + ratio(pr.done || 0, pr.tasks || 0) + ' tasks</span>') + '</span>' +
             '<span>' + esc((model.projectPhases(p.id).find((x) => x.status === 'doing') || {}).title || '') + '</span></div>' +
           '</div>';
         }).join('') + '</div>'
@@ -79,7 +91,7 @@ function projectDetail(id) {
       (p.priority ? '<span class="chip sand">' + esc(p.priority) + '</span>' : '') +
     '</div></div>' +
     '<div class="row" style="gap:12px;margin:14px 0 6px;flex-wrap:wrap">' +
-      '<div class="ring" style="--p:' + pr.pct + '"><span>' + pr.pct + '%</span></div>' +
+      '<div class="ring" style="--p:' + pr.pct + '"><span>' + (AR() ? arNum(pr.pct) + '\u066a' : pr.pct + '%') + '</span></div>' +
       '<div class="stack" style="flex:1;min-width:180px;gap:4px">' +
         '<div class="tiny dim">' + (pr.basis === 'calculated' ? 'Calculated from ' + (pr.done || 0) + ' of ' + (pr.tasks || 0) + ' tasks and ' + (pr.phasesDone || 0) + ' of ' + (pr.phases || 0) + ' phases' : 'Manual progress — add tasks to calculate it') + '</div>' +
         '<div class="tiny dim">' + hours(hoursSpent) + ' of focus logged on this project · ' + (p.estHours ? p.estHours + 'h estimated' : 'no estimate') + '</div>' +
@@ -112,7 +124,7 @@ function projectDetail(id) {
         const done = pt.filter((t) => t.status === 'done').length;
         return '<div class="li"><span class="body">' +
           '<span class="ttl" style="' + (ph.status === 'done' ? 'text-decoration:line-through;color:var(--ink3)' : '') + '">' + (i + 1) + '. ' + esc(ph.title) + '</span>' +
-          '<span class="meta"><span>' + pt.length + ' tasks · ' + done + ' done</span>' + (ph.due ? '<span>· ' + esc(fmtDate(ph.due)) + '</span>' : '') + '</span></span>' +
+          '<span class="meta">' + seg(AR() ? arNum(pt.length) + ' مهام' : pt.length + ' tasks', AR() ? arNum(done) + ' منجزة' : done + ' done', ph.due ? esc(fmtDate(ph.due)) : '') + '</span></span>' +
           '<span class="act">' +
             '<select class="chip" data-phase-status="' + ph.id + '" aria-label="Phase status" style="border:1px solid var(--line);background:var(--card)">' +
               PHASE_STATUS.map((s) => '<option value="' + s.v + '"' + (ph.status === s.v ? ' selected' : '') + '>' + s.l + '</option>').join('') + '</select>' +
@@ -134,7 +146,7 @@ function projectDetail(id) {
     const end = p.due || start;
     const total = Math.max(1, daysBetween(start, end));
     body = '<section class="card"><h3>Timeline</h3>' +
-      '<div class="tiny dim" style="margin:4px 0 12px">' + esc(fmtDate(start, { long: true })) + ' → ' + esc(fmtDate(end, { long: true })) + ' · ' + total + ' days</div>' +
+      '<div class="tiny dim" style="margin:4px 0 12px">' + seg(esc(fmtDate(start, { long: true })), esc(fmtDate(end, { long: true })), AR() ? arNum(total) + ' يومًا' : total + ' days') + '</div>' +
       (phases.length ? phases.map((ph) => {
         const pt = tasks.filter((t) => t.phaseId === ph.id);
         const span = Math.max(1, Math.round(total / Math.max(1, phases.length)));

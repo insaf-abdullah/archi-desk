@@ -15,21 +15,21 @@ export const AR = {
   "Today's tasks": 'مهام اليوم',
   'Start my day': 'ابدأ يومي',
   'End my day': 'أنهِ يومي',
-  'Create a project': 'أنشئ مشروعاً',
+  'Create a project': 'أنشئ مشروعًا',
   'Add': 'إضافة',
   'Nothing scheduled for today.': 'لا شيء مجدول اليوم.',
-  'Nothing due yet. Add a project or a deadline to begin.': 'لا شيء مستحق بعد. أضف مشروعاً أو موعداً للبدء.',
+  'Nothing due yet. Add a project or a deadline to begin.': 'لا شيء مستحق بعد. أضف مشروعًا أو موعدًا للبدء.',
   'This week': 'هذا الأسبوع',
   'Workload': 'حجم العمل',
 
   /* ---- projects ---- */
-  'The work itself': 'العمل نفسه',
+  'Projects this term': 'مشاريع الفصل',
   'Active': 'نشط',
   'Paused': 'متوقف',
   'Complete': 'مكتمل',
   'All': 'الكل',
   'New project': 'مشروع جديد',
-  'No projects in this filter. Create one to start organising the work.': 'لا مشاريع في هذا التصنيف. أنشئ مشروعاً لتبدأ تنظيم العمل.',
+  'No projects in this filter. Create one to start organising the work.': 'لا مشاريع في هذا التصنيف. أنشئ مشروعًا لتبدأ تنظيم العمل.',
   'Overview': 'نظرة عامة',
   'Phases': 'المراحل',
   'Board': 'اللوحة',
@@ -45,7 +45,7 @@ export const AR = {
   'Not documented yet.': 'لم يُوثّق بعد.',
   'Open portfolio': 'افتح البورتفوليو',
   'Calculated from': 'محسوب من',
-  'Manual progress — add tasks to calculate it': 'تقدّم يدوي — أضف مهاماً ليُحسب تلقائياً',
+  'Manual progress — add tasks to calculate it': 'تقدّم يدوي — أضف مهامًا ليُحسب تلقائيًا',
   'Not started': 'لم تبدأ',
   'In progress': 'قيد العمل',
   'Done': 'منجزة',
@@ -93,7 +93,7 @@ export const AR = {
   'Agenda': 'الأجندة',
   'Event': 'موعد',
   'Nothing on this day.': 'لا شيء في هذا اليوم.',
-  'Nothing dated ahead. Add an event or a submission.': 'لا مواعيد قادمة. أضف موعداً أو تسليماً.',
+  'Nothing dated ahead. Add an event or a submission.': 'لا مواعيد قادمة. أضف موعدًا أو تسليمًا.',
   'Delete event?': 'حذف الموعد؟',
   'It is removed from the calendar.': 'سيُحذف من التقويم.',
   'Review date': 'تاريخ المراجعة',
@@ -128,7 +128,7 @@ export const AR = {
   'Delete this critique?': 'حذف هذه الملاحظة؟',
   'The record and its corrections go. This cannot be undone.': 'سيُحذف السجل وتصحيحاته. لا يمكن التراجع.',
   'One change the reviewer asked for.': 'تغيير واحد طلبه المراجع.',
-  'Critique is data, not judgement.': 'الملاحظة بيانات، ليست حكماً.',
+  'Critique is data, not judgement.': 'الملاحظة بيانات، ليست حكمًا.',
 
   /* ---- common ---- */
   'Save': 'حفظ',
@@ -142,7 +142,7 @@ export const AR = {
   'No date': 'بدون تاريخ',
   'No project': 'بدون مشروع',
   'No course': 'بدون مقرر',
-  'days left': 'يوماً متبقياً',
+  'days left': 'يومًا متبقيًا',
   'due today': 'يستحق اليوم',
   'Due today': 'يستحق اليوم',
   'Phase added': 'أُضيفت المرحلة',
@@ -164,7 +164,7 @@ export const AR = {
   'Read the brief twice. Half the marks are in it.': 'اقرأ الموجز مرتين. نصف الدرجات فيه.',
   'A model at 1:200 explains more than a paragraph.': 'المجسّم بمقياس ١:٢٠٠ يشرح أكثر من فقرة.',
   'A drawing gets better in passes, not in one perfect line.': 'الرسم يتحسن بالمرور، لا بخط واحد مثالي.',
-  'Decide the big move first. Detail later, always.': 'احسم الفكرة الكبرى أولاً، ثم التفاصيل.',
+  'Decide the big move first. Detail later, always.': 'احسم الفكرة الكبرى أولًا، ثم التفاصيل.',
   'The site is an argument. Make yours before you draw.': 'الموقع حجّة. اصنع حجّتك قبل أن ترسم.',
   /* ---- eyebrows and page titles (titles are matched as one block, so <em> styling does not block the match) ---- */
   'Home': 'الرئيسية',
@@ -190,7 +190,7 @@ const RULES = [
   [/(\d+) reviews? · (\d+) corrections? still open\..*/, (m) => m[1] + ' مراجعة · ' + m[2] + ' تصحيح مفتوح.'],
   [/(\d+) tasks? · (\d+) done/, (m) => m[1] + ' مهام · ' + m[2] + ' منجزة'],
   [/(\d+)% complete\./, (m) => 'مكتمل ' + m[1] + '٪.'],
-  [/(\d+) days? left/, (m) => m[1] + ' يوماً متبقياً']
+  [/(\d+) days? left/, (m) => m[1] + ' يومًا متبقيًا']
 ];
 
 function arText(s) {

@@ -1,5 +1,5 @@
 /* Archi Desk service worker: cache the shell, never the data. */
-const CACHE = 'archidesk-v4';
+const CACHE = 'archidesk-v5';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './app/styles.css',
   './app/app.js', './app/store.js', './app/db.js', './app/ui.js', './app/forms.js', './app/parts.js',
@@ -20,18 +20,15 @@ self.addEventListener('activate', (e) => {
 
 // bypass the HTTP cache so a deploy reaches the app on the next load
 function bust(req) {
-  try {
-    const u = new URL(req.url);
-    u.searchParams.set('_sw', CACHE);
-    return new Request(u.toString(), { method: 'GET', credentials: 'same-origin' });
-  } catch (err) { return req; }
+  // bypass the HTTP cache so a deploy reaches the app on the next load
+  return fetch(req.url, { cache: 'reload', credentials: 'same-origin', mode: 'same-origin' }).then((res) => res);
 }
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(bust(req)).then((res) => {
+    bust(req).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       return res;

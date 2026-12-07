@@ -1,11 +1,11 @@
 /* Archi Desk — Skills: practice hours, levels, streaks, evidence. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, today, fmtDate, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours } from './ui.js';
-import { openForm } from './forms.js';
-import { emptyBox } from './parts.js';
-import { refresh } from './app.js';
-import * as timer from './timer.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, today, fmtDate, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours } from '../ui.js';
+import { openForm } from '../forms.js';
+import { emptyBox } from '../parts.js';
+import { refresh } from '../app.js';
+import * as timer from '../timer.js';
 
 const LEVELS = [{ v: 1, l: '1 · Beginner' }, { v: 2, l: '2 · Basic' }, { v: 3, l: '3 · Intermediate' }, { v: 4, l: '4 · Advanced' }, { v: 5, l: '5 · Professional' }];
 const CATS = ['Drawing', 'Technical drawing', 'Modeling', 'Digital tools', 'Design skills', 'Research', 'Presentation'];

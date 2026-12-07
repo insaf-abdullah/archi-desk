@@ -23,6 +23,11 @@ export async function load() {
   await db.openDB();
   state.settings = await db.getSettings();
   for (const t of TABLES) state[t] = await db.all(t);
+  // repair records written by earlier builds: projects must carry a status or filters skip them
+  for (const p of state.projects) {
+    if (!p.status) { p.status = 'active'; try { await db.put('projects', p); } catch (e) {} }
+    if (typeof p.manualProgress !== 'number' || !isFinite(p.manualProgress)) p.manualProgress = null;
+  }
   state.ready = true;
   emit('load');
 }

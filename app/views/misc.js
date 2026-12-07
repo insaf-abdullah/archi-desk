@@ -5,7 +5,7 @@ import { chipsHtml as themeChipsRaw } from '../theme.js';
 /* seven theme chips, shared with the header sheet */
 function themeChips(s) { return themeChipsRaw(s.lang || 'en', s.theme); }
 import * as model from '../model.js';
-import { esc, icon, today, fmtDate, pct, hours, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, addDays } from '../ui.js';
+import { esc, icon, today, fmtDate, pct, hours, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, addDays, arNum } from '../ui.js';
 import { openForm, projectOptions } from '../forms.js';
 import { emptyBox, openTaskForm } from '../parts.js';
 import { refresh, go } from '../app.js';
@@ -345,17 +345,17 @@ function pageSettings() {
       '</div></section>' +
     '<section class="card" style="margin-top:12px"><h3>Academic structure</h3>' +
       '<div class="f2" style="margin-top:10px">' +
-        fieldRow('Academic year', '<input class="input" data-set="academicYear" value="' + esc(s.academicYear) + '" placeholder="2026–27">') +
+        fieldRow('Academic year', '<input class="input" dir="ltr" style="text-align:end" data-set="academicYear" value="' + esc(s.academicYear) + '" placeholder="2026–27">') +
         fieldRow('Term type', '<select class="input" data-set="term">' + ['Semester', 'Quarter', 'Trimester', 'Yearly', 'Custom'].map((t) => '<option' + (s.term === t ? ' selected' : '') + '>' + t + '</option>').join('') + '</select>') +
-        fieldRow('Term start', '<input class="input" type="date" data-set="termStart" value="' + esc(s.termStart) + '">') +
-        fieldRow('Term end', '<input class="input" type="date" data-set="termEnd" value="' + esc(s.termEnd) + '">') +
+        fieldRow('Term start', '<input class="input" dir="ltr" style="text-align:end" inputmode="numeric" data-set="termStart" value="' + esc(showDate(s.termStart, s.lang)) + '" placeholder="٠٧/١٢/٢٠٢٦">') +
+        fieldRow('Term end', '<input class="input" dir="ltr" style="text-align:end" inputmode="numeric" data-set="termEnd" value="' + esc(showDate(s.termEnd, s.lang)) + '" placeholder="٠٧/١٢/٢٠٢٦">') +
       '</div></section>' +
     '<section class="card" style="margin-top:12px"><h3>Working rhythm</h3>' +
       '<div class="f2" style="margin-top:10px">' +
-        fieldRow('Work start', '<input class="input" type="time" data-set="workStart" value="' + esc(s.workStart) + '">') +
-        fieldRow('Work end', '<input class="input" type="time" data-set="workEnd" value="' + esc(s.workEnd) + '">') +
-        fieldRow('Focus block (min)', '<input class="input" type="number" min="5" max="180" data-set="focusPreset" value="' + esc(s.focusPreset) + '">') +
-        fieldRow('Short break (min)', '<input class="input" type="number" min="1" max="60" data-set="breakShort" value="' + esc(s.breakShort) + '">') +
+        fieldRow('Work start', '<input class="input" dir="ltr" style="text-align:end" inputmode="numeric" data-set="workStart" value="' + esc(s.lang === 'ar' ? arNum(s.workStart || '') : (s.workStart || '')) + '" placeholder="18:00">') +
+        fieldRow('Work end', '<input class="input" dir="ltr" style="text-align:end" inputmode="numeric" data-set="workEnd" value="' + esc(s.lang === 'ar' ? arNum(s.workEnd || '') : (s.workEnd || '')) + '" placeholder="22:00">') +
+        fieldRow('Focus block (min)', '<input class="input" dir="ltr" style="text-align:end" inputmode="numeric" data-set="focusPreset" value="' + esc(s.lang === 'ar' ? arNum(s.focusPreset) : s.focusPreset) + '">') +
+        fieldRow('Short break (min)', '<input class="input" dir="ltr" style="text-align:end" inputmode="numeric" data-set="breakShort" value="' + esc(s.lang === 'ar' ? arNum(s.breakShort) : s.breakShort) + '">') +
       '</div>' +
       '<div class="tiny dim" style="margin-top:4px">Work days: ' + ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) =>
         '<button class="chip' + ((s.workDays || []).includes(i + 1) ? ' on' : '') + '" type="button" data-workday="' + (i + 1) + '" style="margin-inline-end:4px">' + d + '</button>').join('') + '</div>' +
@@ -379,6 +379,27 @@ function pageSettings() {
 
 function fieldRow(label, input) {
   return '<div class="field"><label>' + esc(label) + '</label>' + input + '</div>';
+}
+
+/* A stored YYYY-MM-DD reads as dd/mm/yyyy, in Arabic-Indic digits on Arabic screens */
+function showDate(v, lang) {
+  const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return v || '';
+  const out = m[3] + '/' + m[2] + '/' + m[1];
+  return lang === 'ar' ? arNum(out) : out;
+}
+function storeDate(v) {
+  const m = String(v || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (!m) return '';
+  return m[3] + '-' + String(m[2]).padStart(2, '0') + '-' + String(m[1]).padStart(2, '0');
+}
+
+/* Arabic-Indic digits typed into a field are turned back into plain digits before saving */
+function toAscii(v) {
+  return String(v == null ? '' : v)
+    .replace(/[\u0660-\u0669]/g, (d) => String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)))
+    .replace(/\u066b/g, '.')
+    .replace(/\u066a/g, '%');
 }
 
 /* ---------------- Backup ---------------- */
@@ -468,8 +489,10 @@ export function mountSys(name) {
       const inp = ev.target.closest('[data-set]');
       if (!inp) return;
       const key = inp.getAttribute('data-set');
-      let v = inp.value;
-      if (['focusPreset', 'breakShort', 'breakLong'].includes(key)) v = Number(v) || 25;
+      let v = toAscii(inp.value);
+      if (['workStart', 'workEnd'].includes(key)) v = String(v).replace(/[^\d:]/g, '');
+      if (['termStart', 'termEnd'].includes(key)) v = storeDate(v);
+      if (['focusPreset', 'breakShort', 'breakLong'].includes(key)) v = Number(v) || (key === 'breakShort' ? 5 : 25);
       await store.setSettings({ [key]: v });
       toast('Saved');
     });
@@ -645,4 +668,4 @@ export function mountSys(name) {
       }
     });
   }
-}
+    }

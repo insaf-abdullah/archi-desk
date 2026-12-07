@@ -88,6 +88,22 @@ export function deadlines() {
   return out.filter((d) => d.due).sort((a, b) => a.due.localeCompare(b.due));
 }
 
+/* The project the student is actually working on: the active project that owns
+   the nearest upcoming deadline. Home's studio line and the Projects list both
+   read this, so they can never disagree. */
+export function focusProject() {
+  const t0 = today();
+  const active = store.list('projects').filter((p) => p.status === 'active');
+  if (!active.length) return null;
+  const up = deadlines().filter((d) => d.due >= t0 && d.projectId);
+  for (const d of up) {
+    const p = active.find((x) => x.id === d.projectId);
+    if (p) return p;
+  }
+  const dated = active.filter((p) => p.due).sort((a, b) => a.due.localeCompare(b.due));
+  return dated[0] || active[0];
+}
+
 export function nextDeadline() {
   const t0 = today();
   const up = deadlines().filter((d) => d.due >= t0);

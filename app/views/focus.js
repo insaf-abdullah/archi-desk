@@ -1,10 +1,10 @@
 /* Archi Desk — Focus timer: pomodoro, stopwatch, session log. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, clock, hours, toast, openSheet, closeSheet, sheetHead, fmtDate, today } from './ui.js';
-import { openForm, projectOptions } from './forms.js';
-import { refresh } from './app.js';
-import * as timer from './timer.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, clock, hours, toast, openSheet, closeSheet, sheetHead, fmtDate, today } from '../ui.js';
+import { openForm, projectOptions } from '../forms.js';
+import { refresh } from '../app.js';
+import * as timer from '../timer.js';
 
 function face() {
   const s = store.state.settings;

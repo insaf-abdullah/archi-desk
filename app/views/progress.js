@@ -1,7 +1,7 @@
 /* Archi Desk — Progress: honest metrics and a monthly review. */
 import * as store from '../store.js';
 import * as model from '../model.js';
-import { esc, icon, today, fmtDate, pct, hours, toast, monthName, addDays, uid } from '../ui.js';
+import { esc, icon, today, fmtDate, pct, hours, toast, monthName, addDays, uid, ratio } from '../ui.js';
 import { openForm } from '../forms.js';
 import { refresh } from '../app.js';
 
@@ -53,7 +53,7 @@ export function render() {
     '<section class="grid g4" style="margin-top:10px">' +
       '<div class="stat"><div class="n">' + avgProject + '%</div><div class="l">Average project</div></div>' +
       '<div class="stat"><div class="n">' + goalPct + '%</div><div class="l">Goals</div></div>' +
-      '<div class="stat"><div class="n">' + actionsDone + '/' + actions.length + '</div><div class="l">Corrections closed</div></div>' +
+      '<div class="stat"><div class="n">' + ratio(actionsDone, actions.length) + '</div><div class="l">Corrections closed</div></div>' +
       '<div class="stat"><div class="n">' + readingDone + '</div><div class="l">Texts finished</div></div>' +
     '</section>' +
     '<section class="card" style="margin-top:14px"><h3>Focus, last 14 days</h3>' +

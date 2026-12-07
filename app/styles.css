@@ -1,3 +1,9 @@
+/* Archi Desk — self-hosted Naskh. Noto Naskh Arabic carries the interface;
+   Amiri (also Naskh) is used for the greeting line only. No CDN. */
+
+
+
+
 
 :root{
   --ivory:#faf7f1; --paper:#fffdfa; --card:#ffffff;
@@ -30,7 +36,7 @@ body{
   font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.25}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.38}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--olive);outline-offset:2px;border-radius:6px}
@@ -124,7 +130,7 @@ h1.page-title em{font-style:italic}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:760px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.g2,.g3,.g4{grid-template-columns:1fr}}
+@media(max-width:420px){.g2{grid-template-columns:1fr}.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .row{display:flex;align-items:center;gap:10px}
 .row.wrap{flex-wrap:wrap}
 .spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -254,7 +260,7 @@ textarea.input{min-height:80px;resize:vertical;line-height:1.5}
 .hero .meta{font-size:12.5px;color:var(--ink2);display:flex;gap:10px;flex-wrap:wrap}
 .next-dl{border:1px solid var(--line);border-radius:var(--r);padding:15px;background:var(--card)}
 .next-dl .k{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700}
-.next-dl .t{font-family:var(--serif);font-size:23px;line-height:1.2;margin:5px 0 6px}
+.next-dl .t{font-family:var(--serif);font-size:22px;line-height:1.4;margin:6px 0 8px}
 .countdown{font-variant-numeric:tabular-nums;font-weight:700}
 .urgency{font-size:11.5px;font-weight:700;letter-spacing:.03em;padding:2px 8px;border-radius:6px;text-transform:uppercase}
 .urgency.calm{background:var(--olive-soft);color:var(--olive)}
@@ -301,6 +307,162 @@ textarea.input{min-height:80px;resize:vertical;line-height:1.5}
 [dir="rtl"] .side-link,[dir="rtl"] .li,[dir="rtl"] .check{text-align:start}
 /* numbers and ratios keep left-to-right order inside an Arabic layout */
 html[dir="rtl"] .stat .n{text-align:right}
-html[dir="rtl"] .stat .n,html[dir="rtl"] .next-dl .countdown{direction:ltr;unicode-bidi:isolate}
+html[dir="rtl"] .next-dl .countdown{direction:ltr;unicode-bidi:isolate}
 /* a fraction reads as one number: the denominator is not set small */
 .stat .n .frac{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+
+/* ==========================================================================
+   NASKH + SEVEN THEMES
+   One layout, seven skins. Everything below only re-points tokens and the
+   few surfaces that carry a theme's character (hero, cards, tabbar, sheet).
+   ========================================================================== */
+
+html[data-theme]{
+  --sans:"Noto Naskh Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Noto Naskh Arabic","Iowan Old Style",Georgia,serif;
+  --display:"Amiri","Noto Naskh Arabic",serif;
+  --r:18px; --r-sm:12px;
+  --topbar-bg:var(--ivory);
+  --tab-bg:var(--paper);
+}
+body{line-height:1.72}
+html[lang="ar"] body{font-size:15.5px}
+/* Arabic script: no tracking, no uppercase */
+html[lang="ar"] .eyebrow,html[lang="ar"] .sec-title,html[lang="ar"] .stat .l,html[lang="ar"] .cal-wd,
+html[lang="ar"] .tag,html[lang="ar"] .side-sep,html[lang="ar"] .timer-mode,html[lang="ar"] .urgency{
+  letter-spacing:0;text-transform:none;font-weight:700;
+}
+
+/* ---- 1. LIWAN — navy and gold on ivory ---- */
+html[data-theme="liwan"]{
+  --ivory:#F7F3EC; --paper:#FFFDFA; --card:#FFFFFF;
+  --ink:#14213D; --ink2:#6C7488; --ink3:#9AA1B2;
+  --line:#EDE6DA; --line2:#F2EDE4;
+  --sand:#FBF1D9; --olive:#6F8768; --olive-soft:#EEF2EA;
+  --terra:#C2703D; --terra-soft:#FAEEE6;
+  --accent:#C9A227; --accent-ink:#FFFFFF;
+  --sh:0 1px 2px rgba(20,33,61,.05), 0 8px 20px -16px rgba(20,33,61,.30);
+  --sh2:0 16px 38px -20px rgba(20,33,61,.38);
+  --hero-a:#1B2A4A; --hero-b:#101C36; --hero-ink:#FFFFFF; --hero-sub:#B7C0D4; --hero-gold:#E3C05A;
+  --hero-chip:rgba(255,255,255,.12); --hero-chip-ink:#E8ECF6; --ring-track:rgba(255,255,255,.16);
+}
+/* ---- 2. MARSAD — dark instrument panel ---- */
+html[data-theme="marsad"]{
+  --ivory:#0D0F14; --paper:#12151C; --card:#161922;
+  --ink:#F2F5FA; --ink2:#A7AEC0; --ink3:#7B8396;
+  --line:#242835; --line2:#1C2029;
+  --sand:#1B2029; --olive:#4FE3C1; --olive-soft:#122A26;
+  --terra:#FF7A6B; --terra-soft:#2A1A18;
+  --accent:#4FE3C1; --accent-ink:#062019;
+  --sh:0 1px 2px rgba(0,0,0,.55);
+  --sh2:0 18px 40px -22px rgba(0,0,0,.9);
+  --hero-a:#1A1F2B; --hero-b:#141822; --hero-ink:#F2F5FA; --hero-sub:#9AA3B6; --hero-gold:#4FE3C1;
+  --hero-chip:rgba(255,255,255,.07); --hero-chip-ink:#C3CAD8; --ring-track:rgba(255,255,255,.10);
+}
+/* ---- 3. DAFTAR — warm cream, terracotta ---- */
+html[data-theme="daftar"]{
+  --ivory:#FFF6EC; --paper:#FFFDF9; --card:#FFFFFF;
+  --ink:#3A2E2A; --ink2:#8B7972; --ink3:#B3A29A;
+  --line:#F2E4D6; --line2:#F8EDE2;
+  --sand:#FFE9DC; --olive:#7C9A78; --olive-soft:#EEF4EC;
+  --terra:#E2725B; --terra-soft:#FDEDE7;
+  --accent:#E2725B; --accent-ink:#FFFFFF;
+  --sh:0 1px 2px rgba(150,96,66,.07), 0 10px 24px -18px rgba(150,96,66,.40);
+  --sh2:0 18px 40px -22px rgba(150,96,66,.45);
+  --hero-a:#FFE9D2; --hero-b:#FFDCC0; --hero-ink:#3A2E2A; --hero-sub:#8B6F62; --hero-gold:#C4553C;
+  --hero-chip:rgba(255,255,255,.66); --hero-chip-ink:#6B544A; --ring-track:rgba(58,46,42,.14);
+}
+/* ---- 4. SPRING ---- */
+html[data-theme="spring"]{
+  --ivory:#FBF3F5; --paper:#FFFCFD; --card:#FFFFFF;
+  --ink:#33262B; --ink2:#8A737B; --ink3:#B49AA3;
+  --line:#F3E2E8; --line2:#F9EDF1;
+  --sand:#FBE6ED; --olive:#6E9C6B; --olive-soft:#EDF4EC;
+  --terra:#D46A8E; --terra-soft:#FBE7EE;
+  --accent:#D46A8E; --accent-ink:#FFFFFF;
+  --sh:0 1px 2px rgba(150,90,110,.06), 0 10px 24px -18px rgba(150,90,110,.35);
+  --sh2:0 18px 40px -22px rgba(150,90,110,.40);
+  --hero-a:#F9E3EA; --hero-b:#F3E9DE; --hero-ink:#33262B; --hero-sub:#8A6C74; --hero-gold:#B44B70;
+  --hero-chip:rgba(255,255,255,.72); --hero-chip-ink:#7A5C66; --ring-track:rgba(51,38,43,.12);
+}
+/* ---- 5. SUMMER ---- */
+html[data-theme="summer"]{
+  --ivory:#FFF8E9; --paper:#FFFDF7; --card:#FFFFFF;
+  --ink:#2A2620; --ink2:#857B67; --ink3:#B3A98F;
+  --line:#F2E7CE; --line2:#FAF1DF;
+  --sand:#FFF0D3; --olive:#1F6B4F; --olive-soft:#E7F1EC;
+  --terra:#C9761A; --terra-soft:#FDF0DD;
+  --accent:#E08A1E; --accent-ink:#FFFFFF;
+  --sh:0 1px 2px rgba(60,80,40,.06), 0 10px 24px -18px rgba(60,80,40,.35);
+  --sh2:0 18px 40px -22px rgba(60,80,40,.40);
+  --hero-a:#1E6B52; --hero-b:#134535; --hero-ink:#FFFFFF; --hero-sub:#B9D6C9; --hero-gold:#FFC65C;
+  --hero-chip:rgba(255,255,255,.14); --hero-chip-ink:#EAF4EE; --ring-track:rgba(255,255,255,.18);
+}
+/* ---- 6. AUTUMN ---- */
+html[data-theme="autumn"]{
+  --ivory:#FBF0E4; --paper:#FFFCF7; --card:#FFFCF7;
+  --ink:#3A2B22; --ink2:#8B7565; --ink3:#B9A491;
+  --line:#F0DFCB; --line2:#F7EADD;
+  --sand:#FBE7D3; --olive:#6E7A4E; --olive-soft:#F1F1E4;
+  --terra:#C05621; --terra-soft:#FBEBDE;
+  --accent:#C05621; --accent-ink:#FFFFFF;
+  --sh:0 1px 2px rgba(110,60,25,.07), 0 10px 24px -18px rgba(110,60,25,.38);
+  --sh2:0 18px 40px -22px rgba(110,60,25,.42);
+  --hero-a:#7C3A1C; --hero-b:#4E2411; --hero-ink:#FFF6EC; --hero-sub:#E0BBA2; --hero-gold:#F0B45B;
+  --hero-chip:rgba(255,255,255,.13); --hero-chip-ink:#F6E6D8; --ring-track:rgba(255,255,255,.18);
+}
+/* ---- 7. WINTER ---- */
+html[data-theme="winter"]{
+  --ivory:#EAF1F7; --paper:#F8FBFE; --card:#FFFFFF;
+  --ink:#1F2A33; --ink2:#6B7C89; --ink3:#9DAAB5;
+  --line:#DCE7F0; --line2:#EDF3F8;
+  --sand:#E4EFF7; --olive:#4C7F86; --olive-soft:#E8F1F3;
+  --terra:#C26A6A; --terra-soft:#F7E9E9;
+  --accent:#3E7CB1; --accent-ink:#FFFFFF;
+  --sh:0 1px 2px rgba(31,42,51,.06), 0 10px 24px -18px rgba(31,42,51,.30);
+  --sh2:0 18px 40px -22px rgba(31,42,51,.35);
+  --hero-a:#24405A; --hero-b:#17293B; --hero-ink:#F4F8FB; --hero-sub:#A9BFD0; --hero-gold:#9EC6E4;
+  --hero-chip:rgba(255,255,255,.11); --hero-chip-ink:#DCE7EF; --ring-track:rgba(255,255,255,.16);
+}
+
+/* ---- surfaces that carry the theme's character ---- */
+.hero{
+  background:linear-gradient(158deg,var(--hero-a),var(--hero-b));
+  border:0;border-radius:22px;padding:22px 20px;color:var(--hero-ink);box-shadow:var(--sh2);
+}
+.hero .eyebrow{color:var(--hero-sub)}
+.hero h1{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.3;color:var(--hero-ink);letter-spacing:0}
+.hero h1 em{font-style:normal;color:var(--hero-gold)}
+.hero .page-sub{color:var(--hero-sub)}
+.hero .chip{background:var(--hero-chip);border-color:transparent;color:var(--hero-chip-ink)}
+.card,.stat,.next-dl{border-radius:var(--r)}
+.card{box-shadow:var(--sh)}
+.stat .n{font-family:var(--sans);font-weight:700;font-size:24px}
+.stat .n .frac{font:inherit;color:inherit;font-weight:600}
+.topbar{background:var(--topbar-bg)}
+.tabbar{background:var(--tab-bg)}
+.sheet-panel{border-radius:24px 24px 0 0}
+.sheet-head h2{font-family:var(--display);font-weight:700}
+h1.page-title{font-family:var(--display);font-weight:700;font-size:32px;letter-spacing:0}
+h1.page-title em{font-style:normal;color:var(--accent)}
+.icon-btn{border-radius:12px}
+.btn{border-radius:12px}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--accent-ink)}
+.chip{border-radius:99px}
+
+/* ---- theme sheet ---- */
+.theme-list{display:flex;flex-direction:column;gap:2px}
+.theme-row{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:none;border:0;
+  border-radius:14px;padding:9px 6px;cursor:pointer;color:var(--ink);
+}
+.theme-row+.theme-row{border-top:1px solid var(--line2)}
+.theme-row:hover{background:var(--sand)}
+.theme-row .sw{display:flex;gap:3px;flex:none}
+.theme-row .sw i{width:13px;height:24px;border-radius:6px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.theme-name{flex:1;font-weight:600;font-size:15px}
+.theme-tick{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
+.theme-tick svg{width:12px;height:12px;fill:none;stroke:transparent;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.theme-row.on .theme-tick{background:var(--ink);border-color:var(--ink)}
+.theme-row.on .theme-tick svg{stroke:var(--accent-ink)}
+.theme-row.on .theme-name{color:var(--ink)}

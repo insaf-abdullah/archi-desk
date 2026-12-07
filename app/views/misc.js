@@ -1,10 +1,10 @@
 /* Archi Desk — Theory, language, submissions, portfolio. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, today, fmtDate, pct, hours, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, addDays } from './ui.js';
-import { openForm, projectOptions } from './forms.js';
-import { emptyBox, openTaskForm } from './parts.js';
-import { refresh, go } from './app.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, today, fmtDate, pct, hours, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, addDays } from '../ui.js';
+import { openForm, projectOptions } from '../forms.js';
+import { emptyBox, openTaskForm } from '../parts.js';
+import { refresh, go } from '../app.js';
 
 /* ---------------- Theory ---------------- */
 const THEORY_AREAS = [{ v: 'history', l: 'History' }, { v: 'technology', l: 'Technology' }, { v: 'theory', l: 'Theory' }, { v: 'practice', l: 'Practice' }];
@@ -636,4 +636,4 @@ export function mountSys(name) {
       }
     });
   }
-    }
+}

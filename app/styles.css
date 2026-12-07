@@ -302,3 +302,5 @@ textarea.input{min-height:80px;resize:vertical;line-height:1.5}
 /* numbers and ratios keep left-to-right order inside an Arabic layout */
 html[dir="rtl"] .stat .n{text-align:right}
 html[dir="rtl"] .stat .n,html[dir="rtl"] .next-dl .countdown{direction:ltr;unicode-bidi:isolate}
+/* a fraction reads as one number: the denominator is not set small */
+.stat .n .frac{font:inherit;color:inherit;font-variant-numeric:tabular-nums}

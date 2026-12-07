@@ -498,7 +498,13 @@ export function mountSys(name) {
     if (navigator.storage && navigator.storage.estimate) {
       navigator.storage.estimate().then((e) => {
         const line = document.getElementById('storageLine');
-        if (line) line.textContent = (Math.round((e.usage / 1048576) * 10) / 10) + ' MB used of about ' + Math.round(e.quota / 1048576) + ' MB available to this site.';
+        if (line) {
+          const used = Math.round((e.usage / 1048576) * 10) / 10;
+          const quota = Math.round(e.quota / 1048576);
+          line.textContent = store.state.settings.lang === 'ar'
+            ? used + ' م.ب مستخدمة من نحو ' + quota + ' م.ب متاحة لهذا الموقع.'
+            : used + ' MB used of about ' + quota + ' MB available to this site.';
+        }
       }).catch(() => {});
     }
     view.addEventListener('click', async (ev) => {

@@ -80,7 +80,7 @@ export function monthName(m, lang, short) {
 export function relativeDay(s, lang) {
   const n = daysBetween(today(), s);
   if (n === 0) return lang === 'ar' ? 'اليوم' : 'Today';
-  if (n === 1) return lang === 'ar' ? 'غداً' : 'Tomorrow';
+  if (n === 1) return lang === 'ar' ? 'غدًا' : 'Tomorrow';
   if (n === -1) return lang === 'ar' ? 'أمس' : 'Yesterday';
   if (n < 0) return (lang === 'ar' ? 'متأخر ' : 'Overdue ') + Math.abs(n) + (lang === 'ar' ? ' يوم' : 'd');
   if (n < 7) return (lang === 'ar' ? 'بعد ' : 'in ') + n + (lang === 'ar' ? ' أيام' : ' days');
@@ -98,9 +98,22 @@ export function clock(sec) {
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
   return (h > 0 ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(x).padStart(2, '0');
 }
+/* counts read as "3 من 4" in Arabic and "3 of 4" in English, never as a slash */
+export function arNum(v) {
+  const s = String(v);
+  if (document.documentElement.lang !== 'ar') return s;
+  return s.replace(/[0-9]/g, d => '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]).replace('.', '\u066B');
+}
+
+export function ratio(a, b) {
+  const ar = document.documentElement.lang === 'ar';
+  return '<bdi>' + arNum(a) + '</bdi>' + (ar ? ' \u0645\u0646 ' : ' of ') + '<bdi>' + arNum(b) + '</bdi>';
+}
+
 export function hours(min) {
   const h = Math.round((min / 60) * 10) / 10;
-  return (h % 1 === 0 ? h.toFixed(0) : h.toFixed(1)) + 'h';
+  const n = h % 1 === 0 ? h.toFixed(0) : h.toFixed(1);
+  return arNum(n) + (document.documentElement.lang === 'ar' ? '\u00A0س' : 'h');
 }
 
 /* ---------- toast ---------- */

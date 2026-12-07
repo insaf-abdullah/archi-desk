@@ -1,9 +1,9 @@
 /* Archi Desk — Progress: honest metrics and a monthly review. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, today, fmtDate, pct, hours, toast, monthName, addDays, uid } from './ui.js';
-import { openForm } from './forms.js';
-import { refresh } from './app.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, today, fmtDate, pct, hours, toast, monthName, addDays, uid } from '../ui.js';
+import { openForm } from '../forms.js';
+import { refresh } from '../app.js';
 
 function monthRange(p) {
   const [y, m] = p.split('-').map(Number);

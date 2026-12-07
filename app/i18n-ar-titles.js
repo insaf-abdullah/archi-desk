@@ -26,12 +26,12 @@ export const BLOCKS = {
   'The years, kept': 'السنوات، محفوظة',
   'Nothing is in the cloud': 'لا شيء في السحابة',
   'Your workspace': 'مساحتك',
-  'Time you actually worked': 'الوقت الذي عملت فيه فعلاً',
+  'Time you actually worked': 'الوقت الذي عملت فيه فعلًا',
 
   /* subheads without counts */
   'Phases, tasks, critiques and documentation live inside each project.': 'المراحل والمهام والملاحظات والتوثيق داخل كل مشروع.',
   'Estimates are yours; they get better with use.': 'التقديرات لك، وتتحسّن بالاستخدام.',
-  'Submissions you create elsewhere appear here too.': 'التسليمات التي تنشئها في مكان آخر تظهر هنا أيضاً.',
+  'Submissions you create elsewhere appear here too.': 'التسليمات التي تنشئها في مكان آخر تظهر هنا أيضًا.',
   'Feedback gets lost in notebooks; this keeps the actions.': 'الملاحظات تضيع في الدفاتر؛ هنا تبقى الخطوات.',
   'Mistakes you keep repeating, written once so they stop repeating.': 'أخطاء تتكرر، تُكتب مرة واحدة لتتوقف.',
   'A short plan for today, then one tap into the first task.': 'خطة قصيرة لليوم، ثم نقرة واحدة إلى أول مهمة.',
@@ -48,7 +48,7 @@ export const BLOCKS = {
   'Nothing here is deleted until you delete it.': 'لا شيء هنا يُحذف حتى تحذفه أنت.',
   'There is no server and no account.': 'لا خادم ولا حساب.',
   'This file is your only copy if the browser data goes.': 'هذا الملف نسختك الوحيدة إن ضاعت بيانات المتصفح.',
-  'All of it is local. Change anything here and it applies immediately.': 'كل شيء محلي. أي تغيير هنا يُطبَّق فوراً.',
+  'All of it is local. Change anything here and it applies immediately.': 'كل شيء محلي. أي تغيير هنا يُطبَّق فورًا.',
   'A block counts when it is completed or stopped, never before.': 'الجلسة تُحسب عند إكمالها أو إيقافها، لا قبل ذلك.',
 
   /* cards and section heads */
@@ -65,7 +65,7 @@ export const BLOCKS = {
   'This month': 'هذا الشهر',
   'Everything below is counted from records you made. No scores, no comparisons, no invented averages.': 'كل ما بالأسفل محسوب من سجلاتك. لا درجات، لا مقارنات، لا متوسطات مخترعة.',
   'There is no server and no account. This file is your only copy if the browser data goes.': 'لا خادم ولا حساب. هذا الملف نسختك الوحيدة إن ضاعت بيانات المتصفح.',
-  'Finished and archived projects, with the record that goes with them. Nothing here is deleted.': 'مشاريع منتهية ومؤرشفة مع سجلها. لا شيء هنا يُحذف تلقائياً.',
+  'Finished and archived projects, with the record that goes with them. Nothing here is deleted.': 'مشاريع منتهية ومؤرشفة مع سجلها. لا شيء هنا يُحذف تلقائيًا.',
   'Documentation lives here, not a portfolio website. Images stay in this browser; they count against its storage.': 'التوثيق هنا، وليس موقع بورتفوليو. الصور تبقى في هذا المتصفح وتُحسب على مساحته.',
   'One JSON file with every project, task, critique, session, goal and setting.': 'ملف JSON واحد فيه كل مشروع ومهمة وملاحظة وجلسة وهدف وإعداد.',
   'Merge adds what is missing and keeps what you have. Replace overwrites matching records.': 'الدمج يضيف الناقص ويحفظ ما لديك. الاستبدال يكتب فوق السجلات المتطابقة.',
@@ -101,10 +101,10 @@ const NODES = {
   'Mark done': 'أنجزت', 'Area': 'المساحة',
 
   /* goals and habits */
-  'Set a goal': 'حدّد هدفاً', 'New goal': 'هدف جديد', 'Edit goal': 'تعديل الهدف',
+  'Set a goal': 'حدّد هدفًا', 'New goal': 'هدف جديد', 'Edit goal': 'تعديل الهدف',
   'Add a habit': 'أضف عادة', 'New habit': 'عادة جديدة', 'Edit habit': 'تعديل العادة',
-  'Goal': 'الهدف', 'Habit': 'عادة', 'Target': 'المستهدف', 'Unit': 'الوحدة', 'Already done': 'منجز سابقاً',
-  'Schedule': 'التكرار', 'Every day': 'كل يوم', 'Weekdays': 'أيام العمل', 'Once a week': 'مرة أسبوعياً',
+  'Goal': 'الهدف', 'Habit': 'عادة', 'Target': 'المستهدف', 'Unit': 'الوحدة', 'Already done': 'منجز سابقًا',
+  'Schedule': 'التكرار', 'Every day': 'كل يوم', 'Weekdays': 'أيام العمل', 'Once a week': 'مرة أسبوعيًا',
   'Why it matters': 'لماذا تهم', 'Mark': 'تعليم', 'Turn on': 'تشغيل', 'Turn off': 'إيقاف',
   'No goals for this month yet.': 'لا أهداف لهذا الشهر بعد.',
   'No habits yet. Two or three is plenty to start.': 'لا عادات بعد. اثنتان أو ثلاث تكفي للبداية.',
@@ -117,9 +117,9 @@ const NODES = {
 
   /* skills */
   'Add a skill': 'أضف مهارة', 'New skill': 'مهارة جديدة', 'Edit skill': 'تعديل المهارة',
-  'Log practice': 'سجّل تدريباً', 'Skill': 'المهارة', 'Current level': 'المستوى الحالي', 'Target level': 'المستوى المستهدف',
+  'Log practice': 'سجّل تدريبًا', 'Skill': 'المهارة', 'Current level': 'المستوى الحالي', 'Target level': 'المستوى المستهدف',
   'Personal priority': 'الأولوية الشخصية', 'What you did': 'ما فعلته', 'Practice logged': 'سُجّل التدريب',
-  'No skills yet. Add the ones your studio actually asks for.': 'لا مهارات بعد. أضف ما يطلبه الاستوديو منك فعلاً.',
+  'No skills yet. Add the ones your studio actually asks for.': 'لا مهارات بعد. أضف ما يطلبه الاستوديو منك فعلًا.',
   'Skill added': 'أُضيفت المهارة', 'Skill updated': 'حُدّثت المهارة', 'No practice logged yet.': 'لا تدريب مسجّل بعد.',
   'Design skills': 'مهارات التصميم', 'Digital tools': 'أدوات رقمية', 'Technical drawing': 'رسم تقني',
   'Presentation': 'العرض', 'Modeling': 'النمذجة', 'Freehand sketching': 'رسم يدوي', 'Perspective': 'منظور',
@@ -130,13 +130,13 @@ const NODES = {
   'AutoCAD': 'أوتوكاد', 'Rhino': 'راينو', 'SketchUp': 'سكتش أب', 'Photoshop': 'فوتوشوب', 'Software': 'برامج',
 
   /* reading and theory */
-  'Add an item': 'أضف عنصراً', 'Add to reading list': 'أضف إلى قائمة القراءة', 'Edit item': 'تعديل العنصر',
+  'Add an item': 'أضف عنصرًا', 'Add to reading list': 'أضف إلى قائمة القراءة', 'Edit item': 'تعديل العنصر',
   'Added to reading': 'أُضيف إلى القراءة', 'Marked finished': 'عُلّم كمنتهٍ', 'Nothing in this list yet.': 'لا شيء في القائمة بعد.',
   'To read': 'للقراءة', 'Completed': 'منتهٍ', 'Archived': 'مؤرشف', 'All': 'الكل',
   'Book': 'كتاب', 'Article': 'مقال', 'Paper': 'ورقة بحثية', 'Website': 'موقع', 'Video or lecture': 'فيديو أو محاضرة',
   'Case study': 'حالة دراسية', 'Built project': 'مشروع منفَّذ', 'Kind': 'النوع', 'Author': 'المؤلف',
   'Estimated minutes': 'الدقائق التقديرية', 'Key insights': 'أهم الأفكار', 'Link': 'الرابط', 'Unknown author': 'مؤلف غير معروف',
-  'New topic': 'موضوع جديد', 'Add a topic': 'أضف موضوعاً', 'Edit topic': 'تعديل الموضوع', 'Topic': 'الموضوع',
+  'New topic': 'موضوع جديد', 'Add a topic': 'أضف موضوعًا', 'Edit topic': 'تعديل الموضوع', 'Topic': 'الموضوع',
   'Topic added': 'أُضيف الموضوع', 'History': 'التاريخ', 'Technology': 'التقنية',
   'Book, lecture, chapter': 'كتاب أو محاضرة أو فصل', 'Source': 'المصدر',
 
@@ -174,10 +174,10 @@ const NODES = {
   'Select the text and copy': 'حدّد النص وانسخه', 'Print': 'طباعة', 'Annual report': 'التقرير السنوي',
   'Preferred name': 'الاسم المفضّل', 'Academic level': 'المستوى الدراسي', 'Degree': 'الدرجة', 'University': 'الجامعة',
   'Academic year': 'السنة الدراسية', 'Term type': 'نوع الفصل', 'Term start': 'بداية الفصل', 'Term end': 'نهاية الفصل',
-  'Work start': 'بداية العمل', 'Work end': 'نهاية العمل', 'Daily target': 'الهدف اليومي', 'Minutes a day': 'دقائق يومياً',
+  'Work start': 'بداية العمل', 'Work end': 'نهاية العمل', 'Daily target': 'الهدف اليومي', 'Minutes a day': 'دقائق يوميًا',
   'Format': 'الصيغة', 'New words': 'كلمات جديدة', 'Vocabulary': 'المفردات', 'Speaking': 'التحدث',
   'Listening': 'الاستماع', 'Writing': 'الكتابة', 'Studying': 'الدراسة', 'Log language practice': 'سجّل تدريب اللغة',
-  'Practice': 'التدريب', 'Nothing linked. Pick a task or a project.': 'لا شيء مرتبط. اختر مهمة أو مشروعاً.', 'Reset': 'تصفير', 'FOCUS': 'تركيز', 'BREAK': 'استراحة', 'Long break': 'استراحة طويلة', 'Practice type': 'نوع التدريب', 'Target saved': 'حُفظ الهدف',
+  'Practice': 'التدريب', 'Nothing linked. Pick a task or a project.': 'لا شيء مرتبط. اختر مهمة أو مشروعًا.', 'Reset': 'تصفير', 'FOCUS': 'تركيز', 'BREAK': 'استراحة', 'Long break': 'استراحة طويلة', 'Practice type': 'نوع التدريب', 'Target saved': 'حُفظ الهدف',
   'Nothing logged this week.': 'لا شيء مسجّل هذا الأسبوع.', 'English': 'الإنجليزية', 'Digital': 'رقمي',
   'Architectural drawings': 'رسومات معمارية', 'Drawing files': 'ملفات الرسم', 'Model files': 'ملفات المجسمات',
   'Presentation files': 'ملفات العرض', 'Drawings': 'رسومات', 'Models': 'مجسمات',
@@ -185,7 +185,7 @@ const NODES = {
   'Undated': 'بدون تاريخ', 'Updated': 'محدَّث', 'Saved': 'محفوظ', 'Note': 'ملاحظة',
   'Tasks done': 'مهام منجزة', 'Projects archived': 'مشاريع مؤرشفة', 'Change': 'تغيير', 'No topics yet.': 'لا مواضيع بعد.',
   'Mon': 'الاثنين', 'Tue': 'الثلاثاء', 'Wed': 'الأربعاء', 'Thu': 'الخميس', 'Fri': 'الجمعة', 'Sat': 'السبت', 'Sun': 'الأحد',
-  'Focus, last 14 days': 'التركيز، آخر 14 يوماً', 'Session log': 'سجل الجلسات', 'You': 'أنت',
+  'Focus, last 14 days': 'التركيز، آخر 14 يومًا', 'Session log': 'سجل الجلسات', 'You': 'أنت',
   'Back up': 'نسخ احتياطي', 'Restore': 'استعادة', 'Spreadsheets': 'جداول', 'Storage': 'المساحة',
   'Load demo data': 'تحميل بيانات تجريبية', 'Back up my data': 'انسخ بياناتي', 'Choose a backup file': 'اختر ملف نسخة',
   'Month progress': 'تقدّم الشهر', 'Counts units you logged, not intentions.': 'يُحسب ما سجّلته، لا النوايا.',
@@ -195,9 +195,9 @@ const NODES = {
   'Open my desk': 'افتح مكتبي', 'Start with sample data': 'ابدأ ببيانات تجريبية',
   'What should we call you?': 'بماذا نناديك؟', 'Academic level': 'المستوى الدراسي', 'Academic year': 'السنة الدراسية',
   'Term starts': 'بداية الفصل', 'Term ends': 'نهاية الفصل',
-  'All of this is optional and editable later in Settings.': 'كل هذا اختياري ويمكن تعديله لاحقاً من الإعدادات.',
+  'All of this is optional and editable later in Settings.': 'كل هذا اختياري ويمكن تعديله لاحقًا من الإعدادات.',
   'No account. No email. No server.': 'لا حساب. لا بريد. لا خادم.', 'Your name': 'اسمك',
-  'e.g. Year 1, Masters': 'مثال: السنة الأولى، ماجستير', 'Welcome': 'مرحباً',
+  'e.g. Year 1, Masters': 'مثال: السنة الأولى، ماجستير', 'Welcome': 'مرحبًا',
   'Your data': 'بياناتك', 'Appearance': 'المظهر', 'Danger zone': 'منطقة الخطر'
 };
 
@@ -208,7 +208,7 @@ const RULES = [
   [/^(\d+)\s+open$/, (m) => m[1] + ' مفتوح'],
   [/^(\d+)\s+open · (\d+)\s+submitted\..*/, (m) => m[1] + ' مفتوح · ' + m[2] + ' مُسلَّم.'],
   [/^(\d+)\s+in progress · (\d+)\s+finished · ([\d.]+)h queued\..*/, (m) => m[1] + ' قيد القراءة · ' + m[2] + ' منتهٍ · ' + m[3] + ' ساعة في الانتظار.'],
-  [/^(\d+)\s+topics? · (\d+)\s+finished\..*/, (m) => m[1] + ' موضوعاً · ' + m[2] + ' منتهٍ.'],
+  [/^(\d+)\s+topics? · (\d+)\s+finished\..*/, (m) => m[1] + ' موضوعًا · ' + m[2] + ' منتهٍ.'],
   [/^(\d+)\s+skills tracked · ([\d.]+)h of logged practice\..*/, (m) => m[1] + ' مهارة · ' + m[2] + ' ساعة تدريب مسجّلة.'],
   [/^(\d+)\s+of (\d+)\s+minutes today · ([\d.]+)h this week\..*/, (m) => m[1] + ' من ' + m[2] + ' دقيقة اليوم · ' + m[3] + ' ساعة هذا الأسبوع.'],
   [/^(\d+)\s+goals? · (\d+)% of the month done\..*/, (m) => m[1] + ' هدف · ' + m[2] + '٪ من الشهر.'],
@@ -220,7 +220,7 @@ const RULES = [
   [/^(\d+)\s+tasks? · (\d+)\s+done/, (m) => m[1] + ' مهام · ' + m[2] + ' منجزة'],
   [/^(\d+)\s+of (\d+)\s+tasks and (\d+)\s+of (\d+)\s+phases/, (m) => m[1] + ' من ' + m[2] + ' مهام و' + m[3] + ' من ' + m[4] + ' مراحل'],
   [/^(\d+)%\s+complete\./, (m) => 'مكتمل ' + m[1] + '٪.'],
-  [/^(\d+)\s+days? left/, (m) => m[1] + ' يوماً متبقياً'],
+  [/^(\d+)\s+days? left/, (m) => m[1] + ' يومًا متبقيًا'],
   [/^([\d.]+)h of focus logged on this project · (\d+)h estimated/, (m) => m[1] + ' ساعة تركيز على هذا المشروع · ' + m[2] + ' ساعة تقديرية']
 ];
 

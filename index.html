@@ -11,7 +11,11 @@
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="app/styles.css">
+<style>/* critical: keep the boot overlay from blocking the app even if the stylesheet is stale */
+[hidden]{display:none!important}
+#boot[hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="app/styles.css?v=4">
 </head>
 <body>
 <div id="boot" class="boot"><span class="boot-mark"></span></div>

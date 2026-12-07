@@ -12,6 +12,7 @@ const AR = {
  "House on the Edge of the Valley — submission set": "بيت على حافة الوادي — طقم التسليم",
  "Housing Block Study": "دراسة كتلة سكنية",
  "Architectural Design Studio III": "استوديو التصميم المعماري ١",
+ "Architectural Design Studio I": "استوديو التصميم المعماري ١",
  "Building Technology I": "تقنيات البناء ١",
  "Redraw circulation diagram after crit": "إعادة رسم مخطط الحركة بعد النقد",
  "Test two zoning options on tracing paper": "اختبار بديلين لتقسيم المناطق على ورق شفاف",
@@ -68,13 +69,12 @@ const AR = {
 };
 
 function localize(recs) {
-  if (store.state.settings.lang !== 'ar') return recs;
   const map = (v) => {
     if (typeof v !== 'string') return v;
     const demo = v.endsWith(' [DEMO]');
     const base = demo ? v.slice(0, -7) : v;
     const out = AR[base] || base;
-    return demo ? out + ' [تجريبي]' : out;
+    void demo; return out;
   };
   for (const rows of Object.values(recs)) {
     for (const r of rows) {

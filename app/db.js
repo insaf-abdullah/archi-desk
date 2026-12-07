@@ -109,7 +109,7 @@ export const DEFAULT_SETTINGS = {
   name: '',
   onboarded: false,
   lang: 'en',
-  theme: 'light',
+  theme: 'liwan',
   level: '',
   degree: '',
   university: '',

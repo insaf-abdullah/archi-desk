@@ -299,3 +299,6 @@ textarea.input{min-height:80px;resize:vertical;line-height:1.5}
 @keyframes sh{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
 [dir="rtl"] .side-link,[dir="rtl"] .li,[dir="rtl"] .check{text-align:start}
+/* numbers and ratios keep left-to-right order inside an Arabic layout */
+html[dir="rtl"] .stat .n{text-align:right}
+html[dir="rtl"] .stat .n,html[dir="rtl"] .next-dl .countdown{direction:ltr;unicode-bidi:isolate}

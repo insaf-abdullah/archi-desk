@@ -1,10 +1,10 @@
 /* Archi Desk — Goals and habits, with prayer tracking optional. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, today, fmtDate, addDays, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, monthName } from './ui.js';
-import { openForm } from './forms.js';
-import { emptyBox } from './parts.js';
-import { refresh } from './app.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, today, fmtDate, addDays, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, monthName } from '../ui.js';
+import { openForm } from '../forms.js';
+import { emptyBox } from '../parts.js';
+import { refresh } from '../app.js';
 
 const GOAL_CATS = ['Academic project', 'Design development', 'Drawing', 'Software', 'Research', 'Reading', 'Language', 'Personal routine', 'Prayer', 'Wellbeing'];
 const PRAYERS = [{ v: 'fajr', l: 'Fajr' }, { v: 'dhuhr', l: 'Dhuhr' }, { v: 'asr', l: 'Asr' }, { v: 'maghrib', l: 'Maghrib' }, { v: 'isha', l: 'Isha' }];

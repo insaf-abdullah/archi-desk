@@ -1,9 +1,9 @@
 /* Archi Desk — Calendar: month, week, day and agenda views. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, today, ymd, fmtDate, monthName, weekdayShort, monthMatrix, parseYmd, toast, openSheet, closeSheet, sheetHead, confirmSheet, addDays, relativeDay } from './ui.js';
-import { openEventForm } from './parts.js';
-import { refresh } from './app.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, today, ymd, fmtDate, monthName, weekdayShort, monthMatrix, parseYmd, toast, openSheet, closeSheet, sheetHead, confirmSheet, addDays, relativeDay } from '../ui.js';
+import { openEventForm } from '../parts.js';
+import { refresh } from '../app.js';
 
 const VIEWS = [{ v: 'month', l: 'Month' }, { v: 'week', l: 'Week' }, { v: 'day', l: 'Day' }, { v: 'agenda', l: 'Agenda' }];
 

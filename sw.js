@@ -1,9 +1,9 @@
 /* Archi Desk service worker: cache the shell, never the data. */
-const CACHE = 'archidesk-v1';
+const CACHE = 'archidesk-v2';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './app/styles.css',
   './app/app.js', './app/store.js', './app/db.js', './app/ui.js', './app/forms.js', './app/parts.js',
-  './app/model.js', './app/timer.js', './app/demo.js',
+  './app/model.js', './app/timer.js', './app/demo.js', './app/i18n-ar.js',
   './app/views/home.js', './app/views/tasks.js', './app/views/projects.js', './app/views/calendar.js',
   './app/views/focus.js', './app/views/critiques.js', './app/views/skills.js', './app/views/reading.js',
   './app/views/goals.js', './app/views/progress.js', './app/views/misc.js',

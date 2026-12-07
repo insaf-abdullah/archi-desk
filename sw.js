@@ -18,11 +18,20 @@ self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
+// bypass the HTTP cache so a deploy reaches the app on the next load
+function bust(req) {
+  try {
+    const u = new URL(req.url);
+    u.searchParams.set('_sw', CACHE);
+    return new Request(u.toString(), { method: 'GET', credentials: 'same-origin' });
+  } catch (err) { return req; }
+}
+
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(req).then((res) => {
+    fetch(bust(req)).then((res) => {
       const copy = res.clone();
       caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
       return res;

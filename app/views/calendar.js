@@ -32,6 +32,7 @@ function eventsOn(date) {
     }
   });
   store.list('submissions').forEach((s) => { if (s.due === date) out.push({ id: s.id, title: s.title, type: 'submission', date, projectId: s.projectId, virtual: true, fromSub: true }); });
+  store.list('tasks').forEach((t) => { if (t.due === date && t.status !== 'done') out.push({ id: t.id, title: t.title, type: 'task', date, projectId: t.projectId, virtual: true, fromTask: true }); });
   return out.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
 }
 
@@ -49,9 +50,10 @@ export function render() {
   const [y, m] = c.ym.split('-').map(Number);
   const monthEvents = store.list('events').filter((e) => (e.date || '').slice(0, 7) === c.ym);
   const subs = store.list('submissions').filter((s) => (s.due || '').slice(0, 7) === c.ym);
+  const tk = store.list('tasks').filter((t) => (t.due || '').slice(0, 7) === c.ym && t.status !== 'done');
   const head = '<div class="page-head"><p class="eyebrow">Calendar</p>' +
     '<h1 class="page-title">Deadlines, crits, <em>everything dated</em></h1>' +
-    '<p class="page-sub">' + (monthEvents.length + subs.length) + ' items this month. Submissions you create elsewhere appear here too.</p></div>' +
+    '<p class="page-sub">' + (monthEvents.length + subs.length + tk.length) + ' items this month: events, submissions and open task deadlines.</p></div>' +
     '<div class="pill-row" style="margin-bottom:12px">' + VIEWS.map((v) =>
       '<button class="chip' + (c.view === v.v ? ' on' : '') + '" type="button" data-cview="' + v.v + '">' + v.l + '</button>').join('') + '</div>';
 
@@ -81,7 +83,7 @@ export function render() {
         const evs = eventsOn(d);
         return '<div><div class="sec-title" style="margin:6px 0 4px">' + esc(fmtDate(d, { long: true })) + (d === today() ? ' · today' : '') + '</div>' +
           (evs.length ? evs.map((e) => '<div class="li"><span class="body"><span class="ttl" style="font-size:13.5px">' + esc(e.title) + '</span>' +
-            '<span class="meta"><span>' + esc(model.typeLabel(e.type)) + '</span>' + (e.time ? '<span>· ' + esc(e.time) + '</span>' : '') + '</span></span></div>').join('') : '<p class="tiny dim" style="margin:2px 0 6px">—</p>') +
+            '<span class="meta"><span class="tag ' + (e.fromTask ? 'task' : e.fromSub ? 'sub' : 'ev') + '">' + esc(model.typeLabel(e.type)) + '</span>' + (e.time ? '<span>· ' + esc(e.time) + '</span>' : '') + '</span></span></div>').join('') : '<p class="tiny dim" style="margin:2px 0 6px">—</p>') +
           '</div>';
       }).join('') + '</div></section>';
   }

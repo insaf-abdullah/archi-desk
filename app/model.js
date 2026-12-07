@@ -46,7 +46,8 @@ export function projectProgress(p) {
   const weightPhase = phases.length ? 0.3 : 0;
   const total = weightTask + weightPhase || 1;
   const value = Math.round(((taskPart * weightTask) + (phasePart * weightPhase)) / total * 100);
-  return { pct: p.manualProgress != null && !tasks.length ? p.manualProgress : value, basis: 'calculated', tasks: tasks.length, done, phases: phases.length, phasesDone };
+  const mp = Number.isFinite(p.manualProgress) ? p.manualProgress : null;
+  return { pct: mp != null && !tasks.length ? mp : value, basis: 'calculated', tasks: tasks.length, done, phases: phases.length, phasesDone };
 }
 
 export function openTasks() { return store.list('tasks').filter((t) => t.status !== 'done'); }

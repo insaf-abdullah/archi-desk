@@ -68,10 +68,13 @@ export function fmtDate(s, opts = {}) {
   const d = typeof s === 'string' ? parseYmd(s) : s;
   if (!d || isNaN(d)) return '';
   const ar = opts.lang ? opts.lang === 'ar' : document.documentElement.lang === 'ar';
-  if (opts.long) return ar ? (AR_WD[d.getDay()] + '، ' + d.getDate() + ' ' + AR_MON[d.getMonth()] + ' ' + d.getFullYear()) : (WD[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear());
-  if (opts.dayMonth) return ar ? (d.getDate() + ' ' + AR_MON[d.getMonth()]) : (MON_S[d.getMonth()] + ' ' + d.getDate());
-  if (opts.monthYear) return (ar ? AR_MON[d.getMonth()] : MON[d.getMonth()]) + ' ' + d.getFullYear();
-  return ar ? (d.getDate() + ' ' + AR_MON[d.getMonth()]) : (MON_S[d.getMonth()] + ' ' + d.getDate());
+  const n = (v) => (ar ? arNum(v) : String(v));
+  if (opts.long) return ar ? (AR_WD[d.getDay()] + '، ' + n(d.getDate()) + ' ' + AR_MON[d.getMonth()] + ' ' + n(d.getFullYear())) : (WD[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear());
+  if (opts.dayMonthYear) return ar ? (n(d.getDate()) + ' ' + AR_MON[d.getMonth()] + ' ' + n(d.getFullYear()))
+    : (MON_S[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear());
+  if (opts.dayMonth) return ar ? (n(d.getDate()) + ' ' + AR_MON[d.getMonth()]) : (MON_S[d.getMonth()] + ' ' + d.getDate());
+  if (opts.monthYear) return (ar ? AR_MON[d.getMonth()] : MON[d.getMonth()]) + ' ' + n(d.getFullYear());
+  return ar ? (n(d.getDate()) + ' ' + AR_MON[d.getMonth()]) : (MON_S[d.getMonth()] + ' ' + d.getDate());
 }
 export function weekdayShort(d, lang) { return lang === 'ar' ? AR_WD[d.getDay()] : WD_S[d.getDay()]; }
 export function monthName(m, lang, short) {
@@ -103,6 +106,26 @@ export function arNum(v) {
   const s = String(v);
   if (document.documentElement.lang !== 'ar') return s;
   return s.replace(/[0-9]/g, d => '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]).replace('.', '\u066B');
+}
+
+/* One line that mixes Arabic words with numbers or dates. Each part is its own
+   element with an explicit direction, and the separator is drawn in CSS, so no
+   separator character can be read as a digit or drag two numbers together.
+   Pass strings (direction is detected) or {v, dir} objects. */
+export function seg(...parts) {
+  const ar = document.documentElement.lang === 'ar';
+  const items = [];
+  for (const p of parts) {
+    if (p == null || p === '') continue;
+    const o = typeof p === 'object' ? p : { v: p };
+    const v = String(o.v == null ? '' : o.v);
+    if (!v) continue;
+    const dir = o.dir || (/[\u0600-\u06FF]/.test(v) ? 'rtl' : 'ltr');
+    items.push('<span class="sg" dir="' + dir + '">' + v + '</span>');
+  }
+  if (!items.length) return '';
+  return '<span class="sgs" dir="' + (ar ? 'rtl' : 'ltr') + '">' +
+    items.join('<i class="ssep" aria-hidden="true"></i>') + '</span>';
 }
 
 export function ratio(a, b) {

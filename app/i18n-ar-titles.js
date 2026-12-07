@@ -60,8 +60,16 @@ export const BLOCKS = {
   'Submissions list': 'قائمة التسليمات',
   'Practice log': 'سجل التدريب',
   'Today': 'اليوم',
-  'This month': 'هذا الشهر'
+  'This month': 'هذا الشهر',
+  'Everything below is counted from records you made. No scores, no comparisons, no invented averages.': 'كل ما بالأسفل محسوب من سجلاتك. لا درجات، لا مقارنات، لا متوسطات مخترعة.',
+  'There is no server and no account. This file is your only copy if the browser data goes.': 'لا خادم ولا حساب. هذا الملف نسختك الوحيدة إن ضاعت بيانات المتصفح.',
+  'Finished and archived projects, with the record that goes with them. Nothing here is deleted.': 'مشاريع منتهية ومؤرشفة مع سجلها. لا شيء هنا يُحذف تلقائياً.',
+  'Documentation lives here, not a portfolio website. Images stay in this browser; they count against its storage.': 'التوثيق هنا، وليس موقع بورتفوليو. الصور تبقى في هذا المتصفح وتُحسب على مساحته.',
+  'One JSON file with every project, task, critique, session, goal and setting.': 'ملف JSON واحد فيه كل مشروع ومهمة وملاحظة وجلسة وهدف وإعداد.',
+  'Merge adds what is missing and keeps what you have. Replace overwrites matching records.': 'الدمج يضيف الناقص ويحفظ ما لديك. الاستبدال يكتب فوق السجلات المتطابقة.',
+  'CSV opens in Excel, Sheets or Numbers.': 'CSV يُفتح في إكسل أو Google Sheets أو Numbers.'
 };
+
 
 const NODES = {
   /* shared */
@@ -173,10 +181,20 @@ const NODES = {
   'Presentation files': 'ملفات العرض', 'Drawings': 'رسومات', 'Models': 'مجسمات',
   'Write what you have. Empty sections are honest; invented ones are not.': 'اكتب ما لديك. الأقسام الفارغة أصدق من المخترعة.',
   'Undated': 'بدون تاريخ', 'Updated': 'محدَّث', 'Saved': 'محفوظ', 'Note': 'ملاحظة',
-  'Mon': 'الاثنين', 'Tue': 'الثلاثاء', 'Wed': 'الأربعاء', 'Thu': 'الخميس', 'Fri': 'الجمعة', 'Sat': 'السبت', 'Sun': 'الأحد'
+  'Mon': 'الاثنين', 'Tue': 'الثلاثاء', 'Wed': 'الأربعاء', 'Thu': 'الخميس', 'Fri': 'الجمعة', 'Sat': 'السبت', 'Sun': 'الأحد',
+  'Focus, last 14 days': 'التركيز، آخر 14 يوماً', 'Session log': 'سجل الجلسات', 'You': 'أنت',
+  'Back up': 'نسخ احتياطي', 'Restore': 'استعادة', 'Spreadsheets': 'جداول', 'Storage': 'المساحة',
+  'Load demo data': 'تحميل بيانات تجريبية', 'Back up my data': 'انسخ بياناتي', 'Choose a backup file': 'اختر ملف نسخة',
+  'Month progress': 'تقدّم الشهر', 'Counts units you logged, not intentions.': 'يُحسب ما سجّلته، لا النوايا.',
+  'Today against your target': 'اليوم مقابل هدفك', 'Theory': 'النظري', 'Subject': 'المادة',
+  'No topics yet. Add the first one.': 'لا مواضيع بعد. أضف الأول.', 'Practice': 'التدريب',
+  'Academic structure': 'الهيكل الدراسي', 'Look and language': 'المظهر واللغة', 'Term': 'الفصل',
+  'Your data': 'بياناتك', 'Appearance': 'المظهر', 'Danger zone': 'منطقة الخطر'
 };
 
+
 const RULES = [
+  [/^(.+), in numbers$/, (m) => m[1] + '، بالأرقام'],
   [/^(\d+)\s+open$/, (m) => m[1] + ' مفتوح'],
   [/^(\d+)\s+open · (\d+)\s+submitted\..*/, (m) => m[1] + ' مفتوح · ' + m[2] + ' مُسلَّم.'],
   [/^(\d+)\s+in progress · (\d+)\s+finished · ([\d.]+)h queued\..*/, (m) => m[1] + ' قيد القراءة · ' + m[2] + ' منتهٍ · ' + m[3] + ' ساعة في الانتظار.'],

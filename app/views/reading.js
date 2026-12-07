@@ -1,10 +1,10 @@
 /* Archi Desk — Reading: an organising tool, not a library. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, today, fmtDate, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours } from './ui.js';
-import { openForm } from './forms.js';
-import { emptyBox } from './parts.js';
-import { refresh } from './app.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, today, fmtDate, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours } from '../ui.js';
+import { openForm } from '../forms.js';
+import { emptyBox } from '../parts.js';
+import { refresh } from '../app.js';
 
 const STATUS = [{ v: 'to-read', l: 'To read' }, { v: 'reading', l: 'Reading' }, { v: 'done', l: 'Completed' }, { v: 'archived', l: 'Archived' }];
 const KINDS = [{ v: 'book', l: 'Book' }, { v: 'article', l: 'Article' }, { v: 'paper', l: 'Paper' }, { v: 'case', l: 'Case study' },

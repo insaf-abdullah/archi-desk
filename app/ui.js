@@ -109,6 +109,7 @@ export function toast(msg, ms = 2200) {
   const t = $('#toast');
   if (!t) return;
   t.textContent = msg;
+  tr(t);
   t.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { t.hidden = true; }, ms);
@@ -116,10 +117,14 @@ export function toast(msg, ms = 2200) {
 
 /* ---------- sheet ---------- */
 let onSheetClose = null;
+let translator = null;
+export function setTranslator(fn) { translator = fn; }
+function tr(el) { if (translator && el) { try { translator(el); } catch (e) {} } }
 export function openSheet(html, opts = {}) {
   const s = $('#sheet');
   const p = $('#sheetPanel');
   p.innerHTML = html;
+  tr(p);
   s.hidden = false;
   document.body.style.overflow = 'hidden';
   onSheetClose = opts.onClose || null;

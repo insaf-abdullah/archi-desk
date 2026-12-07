@@ -117,12 +117,21 @@ export function render() {
   if (store.state.settings.lang === 'ar' && view) { try { translateTree(view); translateBlocks(view); } catch (e) {} }
   rendering = false;
   const titleEl = $('#topTitle');
-  if (titleEl) titleEl.textContent = name === 'projects' && param ? 'Project' : store.t('nav.' + name);
+  if (titleEl) titleEl.textContent = pageTitleFor(name, param);
   buildNav(name);
-  document.title = 'Archi Desk · ' + (store.t('nav.' + name));
+  document.title = 'Archi Desk · ' + pageTitleFor(name, param);
   if (!param) window.scrollTo({ top: 0 });
   const menuBtn = $('#menuBtn');
   if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+const TITLE_KEYS = { onboarding: 'Welcome', projects: 'Projects', home: 'Home', tasks: 'Tasks', calendar: 'Calendar', focus: 'Focus timer', submissions: 'Submissions', critiques: 'Critiques', reading: 'Reading', theory: 'Theory', skills: 'Skills', language: 'Language', goals: 'Goals & habits', portfolio: 'Portfolio', progress: 'Progress', archive: 'Archive', backup: 'Backup & data', settings: 'Settings' };
+
+function pageTitleFor(name, param) {
+  if (name === 'projects' && param) return store.t('nav.projects');
+  const key = 'nav.' + name;
+  const fallback = TITLE_KEYS[name] || 'Archi Desk';
+  return store.t(key, fallback);
 }
 
 function toggleTheme() {

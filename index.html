@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Archi Desk — the architecture student operating system</title>
 <meta name="description" content="Archi Desk: a private, offline-first daily operating system for architecture students. Projects, critiques, skills, deadlines, focus and progress, all on your own device.">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#F7F3EC">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon.svg">
@@ -15,7 +15,9 @@
 [hidden]{display:none!important}
 #boot[hidden]{display:none!important}
 </style>
-<link rel="stylesheet" href="app/styles.css?v=5">
+<link rel="stylesheet" href="app/fonts-ar.css?v=1">
+  <link rel="stylesheet" href="app/fonts-amiri.css?v=1">
+  <link rel="stylesheet" href="app/styles.css?v=7">
 </head>
 <body>
 <div id="boot" class="boot"><span class="boot-mark"></span></div>
@@ -43,8 +45,8 @@
         <button class="icon-btn" id="focusBtn" type="button" aria-label="Focus timer" data-route="focus">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>
         </button>
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4m0-12.8-1.4 1.4m-10 10-1.4 1.4"/><circle cx="12" cy="12" r="3.6"/></svg>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme" title="Theme">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 3.6a8.4 8.4 0 0 1 8.4 8.4H12z" fill="currentColor" stroke="none"/><path d="M12 20.4A8.4 8.4 0 0 1 3.6 12H12z" fill="currentColor" stroke="none"/></svg>
         </button>
       </div>
     </header>

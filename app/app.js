@@ -123,12 +123,14 @@ export function render() {
         translateTree(view); translateBlocks(view); translateMore(view); translateMore(document.body);
         isolateData(view);
       }
-      $$('[data-i18n]').forEach((el) => { const k = el.getAttribute('data-i18n'); const v = store.t(k, ''); if (v) el.textContent = v; });
+      const av = $('#topAvatar');
+  if (av) av.textContent = ((store.state.settings.name || '').trim().slice(0, 2)) || 'AD';
+  $$('[data-i18n]').forEach((el) => { const k = el.getAttribute('data-i18n'); const v = store.t(k, ''); if (v) el.textContent = v; });
     } catch (e) {}
   }
   rendering = false;
   const titleEl = $('#topTitle');
-  if (titleEl) titleEl.textContent = pageTitleFor(name, param);
+  if (titleEl) titleEl.textContent = name === 'home' ? 'Archi Desk' : pageTitleFor(name, param);
   buildNav(name);
   document.title = 'Archi Desk · ' + pageTitleFor(name, param);
   if (!param) window.scrollTo({ top: 0 });

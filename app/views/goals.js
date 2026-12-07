@@ -1,7 +1,7 @@
 /* Archi Desk — Goals and habits, with prayer tracking optional. */
 import * as store from '../store.js';
 import * as model from '../model.js';
-import { esc, icon, today, fmtDate, addDays, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, monthName } from '../ui.js';
+import { esc, icon, today, fmtDate, addDays, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, monthName, ratio } from '../ui.js';
 import { openForm } from '../forms.js';
 import { emptyBox } from '../parts.js';
 import { refresh } from '../app.js';
@@ -79,7 +79,7 @@ export function render() {
     (goals.length ? '<section class="card">' + goals.map((g) => {
       const pc = pct(g.current || 0, g.target || 1);
       return '<div style="padding:11px 0;border-top:1px solid var(--line2)"><div class="kv"><span style="font-weight:600">' + esc(g.title) + '</span>' +
-        '<span class="tiny dim">' + (g.current || 0) + ' / ' + g.target + ' ' + esc(g.unit || '') + '</span></div>' +
+        '<span class="tiny dim">' + ratio(g.current || 0, g.target) + ' ' + esc(g.unit || '') + '</span></div>' +
         '<div class="bar ' + (pc >= 100 ? 'olive' : '') + '" style="margin-top:6px"><i style="width:' + pc + '%"></i></div>' +
         '<div class="row" style="margin-top:7px;gap:6px;flex-wrap:wrap"><span class="chip sand">' + esc(g.category) + '</span>' +
         '<button class="btn sm ghost" type="button" data-goal-step="' + g.id + '|1">+1</button>' +

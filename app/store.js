@@ -27,6 +27,7 @@ export async function load() {
   emit('load');
 }
 
+export const exportAll = db.exportAll;
 export function list(table) { return state[table] || []; }
 
 export function byId(table, id) { return (state[table] || []).find((r) => r.id === id) || null; }

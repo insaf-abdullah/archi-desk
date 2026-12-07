@@ -30,8 +30,29 @@ const NODES = {
   'high': 'عالية',
   'medium': 'متوسطة',
   'low': 'منخفضة',
-  'open': 'مفتوح'
+  'open': 'مفتوح',
+  'Deadline, crit, exam': 'تسليم أو مراجعة أو امتحان',
+  'Residential design': 'تصميم سكني',
+  'Commercial building': 'مبنى تجاري',
+  'Cultural centre': 'مركز ثقافي',
+  'Educational building': 'مبنى تعليمي',
+  'Urban design': 'تصميم عمراني',
+  'Landscape design': 'تصميم مناظر',
+  'Interior architecture': 'عمارة داخلية',
+  'Research project': 'مشروع بحثي',
+  'Architectural competition': 'مسابقة معمارية',
+  'First semester': 'الفصل الأول',
+  'Second semester': 'الفصل الثاني',
+  'Full year': 'السنة كاملة',
+  'Semester': 'فصل دراسي',
+  'Year': 'سنة',
+  'Clear': 'واضح',
+  'clear': 'واضح',
+  'High': 'عالية',
+  'Medium': 'متوسطة',
+  'Low': 'منخفضة'
 };
+
 
 export function translateBlocks(root) {
   if (!root) return;
@@ -44,6 +65,8 @@ export function translateBlocks(root) {
   while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const n of nodes) {
     const k = n.nodeValue.trim();
-    if (NODES[k]) n.nodeValue = n.nodeValue.replace(k, NODES[k]);
+    if (NODES[k]) { n.nodeValue = n.nodeValue.replace(k, NODES[k]); continue; }
+    const m = k.match(/^(\d+)\s+open$/);
+    if (m) n.nodeValue = n.nodeValue.replace(k, m[1] + ' مفتوح');
   }
 }

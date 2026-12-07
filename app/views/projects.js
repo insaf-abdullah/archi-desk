@@ -1,7 +1,7 @@
 /* Archi Desk — Projects: phases, board, timeline, notes. */
 import * as store from '../store.js';
 import * as model from '../model.js';
-import { esc, icon, today, fmtDate, daysBetween, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours, relativeDay } from '../ui.js';
+import { esc, icon, today, fmtDate, daysBetween, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours, relativeDay, ratio } from '../ui.js';
 import { openForm } from '../forms.js';
 import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from '../parts.js';
 import { go, refresh } from '../app.js';
@@ -52,7 +52,7 @@ function projectList() {
             '<h3 style="margin:7px 0 2px">' + esc(p.title) + '</h3>' +
             '<div class="tiny dim">' + esc(p.course || 'No course') + (p.due ? ' · ' + esc(fmtDate(p.due)) : '') + '</div>' +
             '<div class="bar ' + (pr.pct >= 70 ? 'olive' : pr.pct >= 35 ? '' : 'terra') + '" style="margin-top:11px"><i style="width:' + pr.pct + '%"></i></div>' +
-            '<div class="kv tiny dim" style="margin-top:4px"><span>' + pr.pct + '% · ' + (pr.done || 0) + '/' + (pr.tasks || 0) + ' tasks</span>' +
+            '<div class="kv tiny dim" style="margin-top:4px"><span>' + pr.pct + '% · ' + ratio(pr.done || 0, pr.tasks || 0) + ' tasks</span>' +
             '<span>' + esc((model.projectPhases(p.id).find((x) => x.status === 'doing') || {}).title || '') + '</span></div>' +
           '</div>';
         }).join('') + '</div>'

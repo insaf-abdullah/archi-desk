@@ -160,6 +160,7 @@ export async function start() {
     await store.load();
     restoreTimer();
     $('#boot').hidden = true;
+    try { $('#boot').remove(); } catch (e) {}
     $('#app').hidden = false;
     render();
     if ('serviceWorker' in navigator && location.protocol === 'https:') {

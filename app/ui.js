@@ -67,7 +67,7 @@ const AR_WD = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربع
 export function fmtDate(s, opts = {}) {
   const d = typeof s === 'string' ? parseYmd(s) : s;
   if (!d || isNaN(d)) return '';
-  const ar = opts.lang === 'ar';
+  const ar = opts.lang ? opts.lang === 'ar' : document.documentElement.lang === 'ar';
   if (opts.long) return (ar ? AR_WD[d.getDay()] : WD[d.getDay()]) + ', ' + (ar ? AR_MON[d.getMonth()] : MON[d.getMonth()]) + ' ' + d.getDate() + ', ' + d.getFullYear();
   if (opts.dayMonth) return (ar ? AR_MON[d.getMonth()] : MON_S[d.getMonth()]) + ' ' + d.getDate();
   if (opts.monthYear) return (ar ? AR_MON[d.getMonth()] : MON[d.getMonth()]) + ' ' + d.getFullYear();

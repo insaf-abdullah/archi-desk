@@ -214,6 +214,16 @@ Object.assign(MORE, {
   'Schedule': 'التكرار'
 });
 
+
+Object.assign(MORE, {
+  'review': 'مراجعة',
+  'overdue from earlier days \u00b7': 'متأخرة من أيام سابقة \u00b7',
+  'open today': 'مفتوحة اليوم',
+  'due today': 'يستحق اليوم',
+  'days left': 'يوم متبقٍ',
+  'days overdue': 'يوم تأخير'
+});
+
 const RULES = [
   [/^(\d+)-day streak \u00b7 (daily|weekdays|weekly)$/, (m) => '\u200E' + m[1] + ' يوم متتابع \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعياً' }[m[2]] || m[2])],
   [/^no streak yet \u00b7 (daily|weekdays|weekly)$/, (m) => 'لا سلسلة بعد \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعياً' }[m[2]] || m[2])],

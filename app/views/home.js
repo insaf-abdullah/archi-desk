@@ -103,7 +103,7 @@ export function render() {
       (todays.length
         ? '<div class="list" style="margin-top:6px">' + todays.sort((a, b) => (a.status === 'done') - (b.status === 'done')).map((t) => taskRow(t)).join('') + '</div>'
         : '<div class="empty" style="margin-top:10px">' + esc(store.t('home.noTasks')) + '</div>') +
-      (st.overdue ? '<div class="divider"></div><div class="tiny" style="color:var(--terra);font-weight:700">' + st.overdue + ' overdue from earlier days · <button class="btn sm ghost" type="button" data-route="tasks" style="min-height:0;padding:0;text-decoration:underline">review</button></div>' : '') +
+      (st.overdue ? '<div class="divider"></div><div class="tiny" style="color:var(--terra);font-weight:700">' + '\u200E' + st.overdue + ' overdue from earlier days · <button class="btn sm ghost" type="button" data-route="tasks" style="min-height:0;padding:0;text-decoration:underline">review</button></div>' : '') +
     '</section>';
 
   const wlCard =

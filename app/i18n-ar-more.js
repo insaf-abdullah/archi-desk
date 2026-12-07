@@ -13,7 +13,7 @@ export const MORE = {
   'July': 'يوليو', 'August': 'أغسطس', 'September': 'سبتمبر', 'October': 'أكتوبر', 'November': 'نوفمبر', 'December': 'ديسمبر',
   'Jan': 'يناير', 'Feb': 'فبراير', 'Mar': 'مارس', 'Apr': 'أبريل', 'Jun': 'يونيو', 'Jul': 'يوليو',
   'Aug': 'أغسطس', 'Sep': 'سبتمبر', 'Oct': 'أكتوبر', 'Nov': 'نوفمبر', 'Dec': 'ديسمبر',
-  'Today': 'اليوم', 'Yesterday': 'أمس', 'Tomorrow': 'غداً', 'just now': 'الآن',
+  'Today': 'اليوم', 'Yesterday': 'أمس', 'Tomorrow': 'غدًا', 'just now': 'الآن',
   'unknown date': 'تاريخ غير معروف',
   'Previous month': 'الشهر السابق', 'Next month': 'الشهر التالي',
 
@@ -37,6 +37,7 @@ export const MORE = {
   'no estimate': 'بلا تقدير',
   'no streak': 'لا سلسلة',
   'no streak yet': 'لا سلسلة بعد',
+  'Work days:': 'أيام العمل:',
   'Demo student': 'طالب تجريبي',
 
   /* ---- form labels, buttons, sheet titles ---- */
@@ -131,15 +132,15 @@ export const MORE = {
 
   /* ---- empty states and explanations ---- */
   'A template fills in phases you can rename or remove.': 'قالب يملأ المراحل، ويمكنك تسميتها أو حذفها.',
-  'No estimated hours on open tasks yet. Add time estimates and this becomes useful.': 'لا ساعات تقديرية على المهام المفتوحة بعد. أضف تقديرات ليصبح هذا مفيداً.',
-  'Nothing archived yet. Mark a project complete and it lands here with its history.': 'لا شيء في الأرشيف بعد. أنهِ مشروعاً فيصل إلى هنا بتاريخه.',
+  'No estimated hours on open tasks yet. Add time estimates and this becomes useful.': 'لا ساعات تقديرية على المهام المفتوحة بعد. أضف تقديرات ليصبح هذا مفيدًا.',
+  'Nothing archived yet. Mark a project complete and it lands here with its history.': 'لا شيء في الأرشيف بعد. أنهِ مشروعًا فيصل إلى هنا بتاريخه.',
   'No critiques recorded. Add the last one you remember — the corrections are the useful part.': 'لا ملاحظات مسجّلة. أضف آخر ما تتذكره، فالتصحيحات هي المفيد.',
-  'No topics yet. Add what your history or technology course actually asks for.': 'لا موضوعات بعد. أضف ما يطلبه مقرر التاريخ أو التقنية فعلاً.',
+  'No topics yet. Add what your history or technology course actually asks for.': 'لا موضوعات بعد. أضف ما يطلبه مقرر التاريخ أو التقنية فعلًا.',
   'Streaks count days, not perfection. A missed day does not erase the record.': 'السلسلة تعدّ الأيام لا الكمال. يوم فائت لا يمحو السجل.',
   'Tasks in it stay in the project without a phase.': 'المهام فيه تبقى في المشروع بلا مرحلة.',
   'It is removed from the project and the calendar. This cannot be undone.': 'سيُحذف من المشروع والتقويم. لا يمكن التراجع.',
   'Its tasks, phases, critiques and submissions go with it. Archived projects are safer if you want the history.': 'ستُحذف معه مهامه ومراحله وملاحظاته وتسليماته. أرشفته أأمن إذا أردت التاريخ.',
-  'Every project, task, critique, session and setting on this device is erased. Export a backup first if you might want it back.': 'سيُمحى كل مشروع ومهمة وملاحظة وجلسة وإعداد على هذا الجهاز. صدّر نسخة احتياطية أولاً إن أردت استعادتها.',
+  'Every project, task, critique, session and setting on this device is erased. Export a backup first if you might want it back.': 'سيُمحى كل مشروع ومهمة وملاحظة وجلسة وإعداد على هذا الجهاز. صدّر نسخة احتياطية أولًا إن أردت استعادتها.',
 
   /* ---- placeholders ---- */
   'e.g. 10 perspective sketches of the stair': 'مثال: 10 اسكتشات منظورية للسلم',
@@ -164,7 +165,7 @@ Object.assign(MORE, {
   'Finish': 'أنهِ',
   'Habits': 'العادات', 'HABITS': 'العادات',
   'Monthly goals': 'أهداف الشهر', 'MONTHLY GOALS': 'أهداف الشهر',
-  'Optional and fully yours. Off by default; nothing about it is shared.': 'اختيارية وملكك وحدك. مغلقة افتراضياً، ولا يُشارك منها شيء.',
+  'Optional and fully yours. Off by default; nothing about it is shared.': 'اختيارية وملكك وحدك. مغلقة افتراضيًا، ولا يُشارك منها شيء.',
   'Blocks today': 'فترات اليوم', 'BLOCKS TODAY': 'فترات اليوم',
   'Last 7 days': 'آخر 7 أيام',
   'Link to a task or project': 'اربطها بمهمة أو مشروع',
@@ -180,7 +181,7 @@ Object.assign(MORE, {
   'Portfolio readiness': 'جاهزية البورتفوليو',
   'Six questions, five minutes, once a month. It is the only thing that turns numbers into decisions.': 'ستة أسئلة، خمس دقائق، مرة في الشهر. هي وحدها ما يحوّل الأرقام إلى قرارات.',
   'Write review': 'اكتب مراجعة',
-  'Add checklist item': 'أضف عنصراً للقائمة',
+  'Add checklist item': 'أضف عنصرًا للقائمة',
   'Mark submitted': 'سجّل التسليم',
   'Document': 'وثّق',
   'A plain summary you can copy into a portfolio or a review meeting.': 'ملخّص بسيط تنسخه إلى البورتفوليو أو اجتماع مراجعة.',
@@ -194,7 +195,7 @@ Object.assign(MORE, {
   'Working rhythm': 'إيقاع العمل',
   'Focus block (min)': 'فترة التركيز (دقيقة)',
   'Short break (min)': 'الاستراحة القصيرة (دقيقة)',
-  'Everything is stored in this browser on this device. Clearing browser data, changing device or removing the app removes it. Back up regularly.': 'كل شيء محفوظ في هذا المتصفح على هذا الجهاز. مسح بيانات المتصفح أو تغيير الجهاز أو حذف التطبيق يمحوه. انسخ احتياطياً بانتظام.',
+  'Everything is stored in this browser on this device. Clearing browser data, changing device or removing the app removes it. Back up regularly.': 'كل شيء محفوظ في هذا المتصفح على هذا الجهاز. مسح بيانات المتصفح أو تغيير الجهاز أو حذف التطبيق يمحوه. انسخ احتياطيًا بانتظام.',
   'Arabic switches the whole interface to RTL. Some module text is still English-only; the structure is translation-ready.': 'العربية تحوّل الواجهة كلها إلى الاتجاه من اليمين إلى اليسار. بعض نص الوحدات ما زال بالإنجليزية فقط، والبنية جاهزة للترجمة.',
   'CSV opens in Excel, Sheets or Numbers.': 'ملف CSV يفتح في Excel أو Sheets أو Numbers.',
   'Focus sessions': 'جلسات التركيز',
@@ -227,8 +228,8 @@ Object.assign(MORE, {
 const RULES = [
   [/^(\d+) overdue from earlier days \u00b7$/, (m) => '\u200E' + m[1] + ' متأخرة من أيام سابقة \u00b7'],
   [/^(.*) \u00b7 (\d+) open today$/, (m) => m[1] + ' \u00b7 ' + m[2] + ' مفتوحة اليوم'],
-  [/^(\d+)-day streak \u00b7 (daily|weekdays|weekly)$/, (m) => '\u200E' + m[1] + ' يوم متتابع \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعياً' }[m[2]] || m[2])],
-  [/^no streak yet \u00b7 (daily|weekdays|weekly)$/, (m) => 'لا سلسلة بعد \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعياً' }[m[2]] || m[2])],
+  [/^(\d+)-day streak \u00b7 (daily|weekdays|weekly)$/, (m) => '\u200E' + m[1] + ' يوم متتابع \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعيًا' }[m[2]] || m[2])],
+  [/^no streak yet \u00b7 (daily|weekdays|weekly)$/, (m) => 'لا سلسلة بعد \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعيًا' }[m[2]] || m[2])],
   [/^(\d+)% \u00b7 (\d+)\/(\d+) tasks$/, (m) => '\u200E' + m[2] + '/' + m[3] + ' مهمة \u00b7 ' + m[1] + '\u066a'],
   [/^(\d+) tasks \u00b7 (\d+) done$/, (m) => '\u200E' + m[1] + ' مهمة \u00b7 ' + m[2] + ' منجزة'],
   [/^(\d+) \/ (\d+) phases$/, (m) => '\u200E' + m[1] + ' / ' + m[2] + ' مرحلة'],
@@ -279,6 +280,13 @@ export function translateMore(root) {
   for (const n of nodes) {
     const out = arText(n.nodeValue);
     if (out != null) { n.nodeValue = out; continue; }
+    // any leftover Latin digits become Arabic-Indic, unless the line is Latin text
+    const v0 = n.nodeValue;
+    const par = n.parentNode && n.parentNode.nodeName;
+    if (par !== 'SCRIPT' && par !== 'STYLE' && par !== 'CODE' && !/[A-Za-z]/.test(v0)) {
+      const conv = v0.replace(/[0-9]/g, (d) => '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+d]);
+      if (conv !== v0) { n.nodeValue = conv; continue; }
+    }
     // numbers and ratios read left-to-right even inside an Arabic line
     const v = n.nodeValue;
     if (!v.includes('\u200E') && /^\s*[\d.]+\s*[\/\u2013-]\s*[\d.]/.test(v)) n.nodeValue = '\u200E' + v;

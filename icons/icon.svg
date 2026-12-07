@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Archi Desk">
+  <rect width="64" height="64" rx="14" fill="#1b1a18"/>
+  <rect x="7" y="7" width="50" height="50" rx="8" fill="#faf7f1"/>
+  <path d="M22 47 32 17l10 30" fill="none" stroke="#1b1a18" stroke-width="3.4" stroke-linecap="square"/>
+  <path d="M26.5 38h11" fill="none" stroke="#1b1a18" stroke-width="2.6"/>
+</svg>

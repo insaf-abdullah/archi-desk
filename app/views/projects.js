@@ -1,11 +1,11 @@
 /* Archi Desk — Projects: phases, board, timeline, notes. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, today, fmtDate, daysBetween, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours, relativeDay } from './ui.js';
-import { openForm } from './forms.js';
-import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from './parts.js';
-import { go, refresh } from './app.js';
-import * as timer from './timer.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, today, fmtDate, daysBetween, pct, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, hours, relativeDay } from '../ui.js';
+import { openForm } from '../forms.js';
+import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from '../parts.js';
+import { go, refresh } from '../app.js';
+import * as timer from '../timer.js';
 
 const STATUS = [{ v: 'active', l: 'Active' }, { v: 'paused', l: 'Paused' }, { v: 'complete', l: 'Complete' }, { v: 'archived', l: 'Archived' }];
 const PHASE_STATUS = [{ v: 'todo', l: 'Not started' }, { v: 'doing', l: 'In progress' }, { v: 'done', l: 'Done' }];

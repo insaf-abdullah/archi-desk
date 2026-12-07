@@ -34,3 +34,5 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
   );
 });
+
+// cache v18: tiles are inlined in styles.css

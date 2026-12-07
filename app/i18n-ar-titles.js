@@ -20,10 +20,30 @@ export const BLOCKS = {
   'A short plan for today, then one tap into the first task.': 'خطة قصيرة لليوم، ثم نقرة واحدة إلى أول مهمة.'
 };
 
+const NODES = {
+  'Did not': 'ما لم ينجح',
+  'What worked': 'ما نجح',
+  'CORRECTIONS': 'التصحيحات',
+  'Corrections': 'التصحيحات',
+  'Nothing recorded yet.': 'لا شيء مسجّل بعد.',
+  'Semester': 'فصل دراسي',
+  'high': 'عالية',
+  'medium': 'متوسطة',
+  'low': 'منخفضة',
+  'open': 'مفتوح'
+};
+
 export function translateBlocks(root) {
   if (!root) return;
   root.querySelectorAll('h1.page-title, p.page-sub, .page-head .eyebrow, .empty, .card > h3').forEach((el) => {
     const whole = el.textContent.replace(/\s+/g, ' ').trim();
     if (BLOCKS[whole]) el.textContent = BLOCKS[whole];
   });
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  for (const n of nodes) {
+    const k = n.nodeValue.trim();
+    if (NODES[k]) n.nodeValue = n.nodeValue.replace(k, NODES[k]);
+  }
 }

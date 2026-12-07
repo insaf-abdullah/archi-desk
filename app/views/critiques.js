@@ -1,10 +1,10 @@
 /* Archi Desk — Critiques: feedback that survives the review. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, today, fmtDate, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid } from './ui.js';
-import { openForm, projectOptions } from './forms.js';
-import { emptyBox } from './parts.js';
-import { refresh } from './app.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, today, fmtDate, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid } from '../ui.js';
+import { openForm, projectOptions } from '../forms.js';
+import { emptyBox } from '../parts.js';
+import { refresh } from '../app.js';
 
 const TYPES = [{ v: 'desk crit', l: 'Desk crit' }, { v: 'jury', l: 'Jury / review' }, { v: 'pin-up', l: 'Pin-up' },
   { v: 'tutorial', l: 'Tutorial' }, { v: 'peer', l: 'Peer review' }, { v: 'self', l: 'Self review' }];

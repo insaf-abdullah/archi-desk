@@ -206,7 +206,20 @@ Object.assign(MORE, {
   'Studio work': 'عمل الاستوديو'
 });
 
+
+/* ---- batch 3: right-to-left ordering of numbers, ratios and streaks ---- */
+Object.assign(MORE, {
+  '\u22121': '\u200E\u22121', '+1': '\u200E+1',
+  'Every day': 'كل يوم', 'Weekdays': 'أيام الأسبوع', 'Once a week': 'مرة في الأسبوع',
+  'Schedule': 'التكرار'
+});
+
 const RULES = [
+  [/^(\d+)-day streak \u00b7 (daily|weekdays|weekly)$/, (m) => '\u200E' + m[1] + ' يوم متتابع \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعياً' }[m[2]] || m[2])],
+  [/^no streak yet \u00b7 (daily|weekdays|weekly)$/, (m) => 'لا سلسلة بعد \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعياً' }[m[2]] || m[2])],
+  [/^(\d+)% \u00b7 (\d+)\/(\d+) tasks$/, (m) => '\u200E' + m[2] + '/' + m[3] + ' مهمة \u00b7 ' + m[1] + '\u066a'],
+  [/^(\d+) tasks \u00b7 (\d+) done$/, (m) => '\u200E' + m[1] + ' مهمة \u00b7 ' + m[2] + ' منجزة'],
+  [/^(\d+) \/ (\d+) phases$/, (m) => '\u200E' + m[1] + ' / ' + m[2] + ' مرحلة'],
   [/^([\d.]+)h practised$/, (m) => m[1] + ' ساعة تدريب'],
   [/^(\d+) min$/, (m) => m[1] + ' دقيقة'],
   [/^(\d+)d streak$/, (m) => m[1] + ' يوم متتابع'],
@@ -250,7 +263,10 @@ export function translateMore(root) {
   while (walker.nextNode()) nodes.push(walker.currentNode);
   for (const n of nodes) {
     const out = arText(n.nodeValue);
-    if (out != null) n.nodeValue = out;
+    if (out != null) { n.nodeValue = out; continue; }
+    // numbers and ratios read left-to-right even inside an Arabic line
+    const v = n.nodeValue;
+    if (!v.includes('\u200E') && /^\s*[\d.]+\s*[\/\u2013-]\s*[\d.]/.test(v)) n.nodeValue = '\u200E' + v;
   }
   root.querySelectorAll('input,textarea,[aria-label],[title],select,option').forEach((el) => {
     ['placeholder', 'aria-label', 'title'].forEach((a) => {

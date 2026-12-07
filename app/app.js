@@ -140,7 +140,15 @@ export function render() {
 const AR_RE = /[\u0600-\u06FF]/;
 function isolateData(root) {
   if (!root || !root.querySelectorAll) return;
-  root.querySelectorAll('h1,h2,h3,h4,p,span,div,li,td,th,em,strong,small,label,a').forEach((el) => {
+  root.querySelectorAll('h1,h2,h3,h4,p,div,li,td,th,label').forEach((el) => {
+    if (el.children.length) return;
+    const t = (el.textContent || '').trim();
+    if (!t || AR_RE.test(t) || !/[A-Za-z]/.test(t)) return;
+    if (!el.hasAttribute('dir')) el.setAttribute('dir', 'auto');
+    // keep the block on the Arabic start edge; only the words inside read left to right
+    if (!el.style.textAlign) el.style.textAlign = 'right';
+  });
+  root.querySelectorAll('span,em,strong,small,a').forEach((el) => {
     if (el.children.length) return;
     const t = (el.textContent || '').trim();
     if (!t || AR_RE.test(t) || !/[A-Za-z]/.test(t)) return;

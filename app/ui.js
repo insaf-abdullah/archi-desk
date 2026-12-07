@@ -68,10 +68,10 @@ export function fmtDate(s, opts = {}) {
   const d = typeof s === 'string' ? parseYmd(s) : s;
   if (!d || isNaN(d)) return '';
   const ar = opts.lang ? opts.lang === 'ar' : document.documentElement.lang === 'ar';
-  if (opts.long) return (ar ? AR_WD[d.getDay()] : WD[d.getDay()]) + ', ' + (ar ? AR_MON[d.getMonth()] : MON[d.getMonth()]) + ' ' + d.getDate() + ', ' + d.getFullYear();
-  if (opts.dayMonth) return (ar ? AR_MON[d.getMonth()] : MON_S[d.getMonth()]) + ' ' + d.getDate();
+  if (opts.long) return ar ? (AR_WD[d.getDay()] + '، ' + d.getDate() + ' ' + AR_MON[d.getMonth()] + ' ' + d.getFullYear()) : (WD[d.getDay()] + ', ' + MON[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear());
+  if (opts.dayMonth) return ar ? (d.getDate() + ' ' + AR_MON[d.getMonth()]) : (MON_S[d.getMonth()] + ' ' + d.getDate());
   if (opts.monthYear) return (ar ? AR_MON[d.getMonth()] : MON[d.getMonth()]) + ' ' + d.getFullYear();
-  return (ar ? AR_MON[d.getMonth()] : MON_S[d.getMonth()]) + ' ' + d.getDate();
+  return ar ? (d.getDate() + ' ' + AR_MON[d.getMonth()]) : (MON_S[d.getMonth()] + ' ' + d.getDate());
 }
 export function weekdayShort(d, lang) { return lang === 'ar' ? AR_WD[d.getDay()] : WD_S[d.getDay()]; }
 export function monthName(m, lang, short) {

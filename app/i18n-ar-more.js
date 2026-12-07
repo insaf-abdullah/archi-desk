@@ -225,6 +225,8 @@ Object.assign(MORE, {
 });
 
 const RULES = [
+  [/^(\d+) overdue from earlier days \u00b7$/, (m) => '\u200E' + m[1] + ' متأخرة من أيام سابقة \u00b7'],
+  [/^(.*) \u00b7 (\d+) open today$/, (m) => m[1] + ' \u00b7 ' + m[2] + ' مفتوحة اليوم'],
   [/^(\d+)-day streak \u00b7 (daily|weekdays|weekly)$/, (m) => '\u200E' + m[1] + ' يوم متتابع \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعياً' }[m[2]] || m[2])],
   [/^no streak yet \u00b7 (daily|weekdays|weekly)$/, (m) => 'لا سلسلة بعد \u00b7 ' + ({ daily: 'يومي', weekdays: 'أيام الأسبوع', weekly: 'مرة أسبوعياً' }[m[2]] || m[2])],
   [/^(\d+)% \u00b7 (\d+)\/(\d+) tasks$/, (m) => '\u200E' + m[2] + '/' + m[3] + ' مهمة \u00b7 ' + m[1] + '\u066a'],

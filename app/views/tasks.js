@@ -1,10 +1,10 @@
 /* Archi Desk — Tasks: every open item, filterable. */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, today, addDays, fmtDate, hours, toast } from './ui.js';
-import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from './parts.js';
-import { refresh } from './app.js';
-import * as timer from './timer.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, today, addDays, fmtDate, hours, toast } from '../ui.js';
+import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from '../parts.js';
+import { refresh } from '../app.js';
+import * as timer from '../timer.js';
 
 const FILTERS = [
   { v: 'today', l: 'Today' }, { v: 'week', l: 'Next 7 days' }, { v: 'overdue', l: 'Overdue' },

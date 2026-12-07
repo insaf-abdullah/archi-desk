@@ -1,7 +1,7 @@
 /* Archi Desk — Home dashboard: what should I do today? */
 import * as store from '../store.js';
 import * as model from '../model.js';
-import { esc, icon, fmtDate, today, relativeDay, pct, toast, openSheet, closeSheet, sheetHead, uid, hours } from '../ui.js';
+import { esc, icon, fmtDate, today, relativeDay, pct, toast, openSheet, closeSheet, sheetHead, uid, hours, arNum } from '../ui.js';
 import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from '../parts.js';
 import { go, refresh } from '../app.js';
 import * as timer from '../timer.js';
@@ -32,7 +32,9 @@ function dayIndex() {
 export function render() {
   const s = store.state.settings;
   const st = model.weekStats();
-  const next = model.nextDeadline();
+  const __dl = model.deadlines().filter((d) => d.due >= today());
+  const next = __dl.find((d) => d.kind !== 'task') || __dl[0] || null;
+  const AR = store.state.settings.lang === 'ar';
   const todays = model.tasksForDate(today());
   const openToday = todays.filter((t) => t.status !== 'done');
   const wl = model.workload();
@@ -64,10 +66,10 @@ export function render() {
             (next.time ? '<span class="chip sand">' + esc(next.time) + '</span>' : '') +
           '</div>' +
           '<div class="kv tiny muted"><span>Countdown</span><span class="countdown">' +
-            (u.days < 0 ? Math.abs(u.days) + ' days overdue' : u.days === 0 ? 'due today' : u.days + ' days left') + '</span></div>' +
-          (next.pct != null ? '<div class="bar ' + (next.pct >= 70 ? 'olive' : next.pct >= 35 ? '' : 'terra') + '" style="margin-top:8px"><i style="width:' + next.pct + '%"></i></div><div class="tiny dim">' + next.pct + '% ready</div>' : '') +
+            (u.days < 0 ? (AR ? 'متأخر ' + arNum(Math.abs(u.days)) + ' يومًا' : Math.abs(u.days) + ' days overdue') : u.days === 0 ? (AR ? 'تسليم اليوم' : 'due today') : (AR ? 'باقي ' + arNum(u.days) + ' أيام' : u.days + ' days left')) + '</span></div>' +
+          (next.pct != null ? '<div class="bar ' + (next.pct >= 70 ? 'olive' : next.pct >= 35 ? '' : 'terra') + '" style="margin-top:8px"><i style="width:' + next.pct + '%"></i></div><div class="tiny dim">' + (AR ? 'جاهز ' + arNum(next.pct) + '٪' : next.pct + '% ready') + '</div>' : '') +
           '<div class="row" style="margin-top:12px;gap:8px">' +
-            '<button class="btn sm primary" type="button" data-open-deadline="' + esc(next.kind) + '" data-id="' + esc(next.id) + '" data-param="' + esc(next.param || '') + '">Open</button>' +
+            '<button class="btn sm primary" type="button" data-open-deadline="' + esc(next.kind) + '" data-id="' + esc(next.id) + '" data-param="' + esc(next.param || '') + '">' + esc(store.t('common.openBtn')) + '</button>' +
             '<button class="btn sm" type="button" data-add-task="1">Add a task</button>' +
           '</div>' +
         '</section>';
@@ -79,8 +81,8 @@ export function render() {
   const startBlock = startedToday
     ? '<section class="card" style="border-color:var(--olive)">' +
         '<div class="spread"><div><div class="tiny dim" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">' + esc(store.t('home.dayStarted')) + '</div>' +
-        '<div style="font-weight:700;margin-top:2px">' + esc(s.dayStartedTime || '') + ' · ' + openToday.length + ' open today</div></div>' +
-        '<div class="ring" style="--p:' + pct(st.doneToday, Math.max(1, st.todayTotal)) + '"><span>' + pct(st.doneToday, Math.max(1, st.todayTotal)) + '%</span></div></div>' +
+        '<div style="font-weight:700;margin-top:2px">' + esc(s.dayStartedTime || '') + ' · ' + (AR ? arNum(openToday.length) + ' مفتوحة اليوم' : openToday.length + ' open today') + '</div></div>' +
+        '<div class="ring" style="--p:' + pct(st.doneToday, Math.max(1, st.todayTotal)) + '"><span>' + pct(st.doneToday, Math.max(1, st.todayTotal)) + (AR ? arNum(pct(st.doneToday, Math.max(1, st.todayTotal))) + '٪' : pct(st.doneToday, Math.max(1, st.todayTotal)) + '%') + '</span></div></div>' +
         '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">' +
           '<button class="btn sm primary" type="button" data-start-day="1">' + esc(store.t('home.begin')) + '</button>' +
           '<button class="btn sm" type="button" data-end-day="1">' + esc(store.t('home.endDay')) + '</button>' +
@@ -90,10 +92,10 @@ export function render() {
 
   const stats =
     '<section class="grid g4" style="margin:14px 0">' +
-      '<div class="stat"><div class="n">' + st.doneToday + '<span class="frac">/' + st.todayTotal + '</span></div><div class="l">' + esc(store.t('home.done')) + '</div></div>' +
-      '<div class="stat' + (st.overdue ? ' warn' : '') + '"><div class="n">' + openToday.length + '</div><div class="l">' + esc(store.t('home.left')) + '</div></div>' +
+      '<div class="stat"><div class="n"><bdi>' + arNum(st.doneToday) + '</bdi><span class="frac"> ' + esc(store.t('home.of')) + ' <bdi>' + arNum(st.todayTotal) + '</bdi></span></div><div class="l">' + esc(store.t('home.done')) + '</div></div>' +
+      '<div class="stat' + (st.overdue ? ' warn' : '') + '"><div class="n">' + arNum(openToday.length) + '</div><div class="l">' + esc(store.t('home.left')) + '</div></div>' +
       '<div class="stat"><div class="n">' + hours(st.focusToday) + '</div><div class="l">' + esc(store.t('home.focus')) + '</div></div>' +
-      '<div class="stat"><div class="n">' + model.streakAll() + '</div><div class="l">' + esc(store.t('home.streak')) + '</div></div>' +
+      '<div class="stat"><div class="n">' + arNum(model.streakAll()) + '</div><div class="l">' + esc(store.t('home.streak')) + '</div></div>' +
     '</section>';
 
   const tasksCard =
@@ -132,8 +134,8 @@ function openStartDay() {
   openSheet(
     sheetHead('Start my day', 'A short plan for today, then one tap into the first task.') +
     '<div class="card flat" style="background:var(--sand);border:0;margin-bottom:12px">' +
-      '<div class="kv"><span class="tiny" style="font-weight:700">' + open.length + ' open · ' + todays.filter((t) => t.status === 'done').length + ' done</span>' +
-      '<span class="tiny dim">' + hours(open.reduce((n, t) => n + (Number(t.estMin) || 0), 0)) + ' estimated</span></div>' +
+      '<div class="kv"><span class="tiny" style="font-weight:700">' + open.length + ' ' + esc(store.t('home.openLbl')) + ' · ' + todays.filter((t) => t.status === 'done').length + ' ' + esc(store.t('home.done')) + '</span>' +
+      '<span class="tiny dim">' + hours(open.reduce((n, t) => n + (Number(t.estMin) || 0), 0)) + ' ' + esc(store.t('home.est')) + '</span></div>' +
     '</div>' +
     (open.length
       ? '<div class="list">' + open.slice(0, 6).map((t) => taskRow(t)).join('') + '</div>'

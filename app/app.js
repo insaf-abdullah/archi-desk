@@ -1,6 +1,7 @@
 /* Archi Desk — application shell, router and navigation. */
 import * as store from './store.js';
 import { translateTree } from './i18n-ar.js';
+import { translateBlocks } from './i18n-ar-titles.js';
 import { $, $$, esc, closeSheet, icon } from './ui.js';
 import * as home from './views/home.js';
 import * as tasks from './views/tasks.js';
@@ -113,7 +114,7 @@ export function render() {
     view.innerHTML = '<div class="card"><h3>Something went wrong on this screen</h3><p class="muted tiny">' +
       esc(e && e.message ? e.message : String(e)) + '</p><p class="muted tiny">Your data is not affected. Reload, or open Settings to back it up.</p></div>';
   }
-  if (store.state.settings.lang === 'ar' && view) { try { translateTree(view); } catch (e) {} }
+  if (store.state.settings.lang === 'ar' && view) { try { translateTree(view); translateBlocks(view); } catch (e) {} }
   rendering = false;
   const titleEl = $('#topTitle');
   if (titleEl) titleEl.textContent = name === 'projects' && param ? 'Project' : store.t('nav.' + name);

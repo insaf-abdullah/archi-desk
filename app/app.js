@@ -2,7 +2,8 @@
 import * as store from './store.js';
 import { translateTree } from './i18n-ar.js';
 import { translateBlocks } from './i18n-ar-titles.js';
-import { $, $$, esc, closeSheet, icon } from './ui.js';
+import { translateMore } from './i18n-ar-more.js';
+import { $, $$, esc, closeSheet, icon, setTranslator } from './ui.js';
 import * as home from './views/home.js';
 import * as tasks from './views/tasks.js';
 import * as projects from './views/projects.js';
@@ -114,7 +115,12 @@ export function render() {
     view.innerHTML = '<div class="card"><h3>Something went wrong on this screen</h3><p class="muted tiny">' +
       esc(e && e.message ? e.message : String(e)) + '</p><p class="muted tiny">Your data is not affected. Reload, or open Settings to back it up.</p></div>';
   }
-  if (store.state.settings.lang === 'ar' && view) { try { translateTree(view); translateBlocks(view); } catch (e) {} }
+  if (view) {
+    try {
+      if (store.state.settings.lang === 'ar') { translateTree(view); translateBlocks(view); translateMore(view); translateMore(document.body); }
+      $$('[data-i18n]').forEach((el) => { const k = el.getAttribute('data-i18n'); const v = store.t(k, ''); if (v) el.textContent = v; });
+    } catch (e) {}
+  }
   rendering = false;
   const titleEl = $('#topTitle');
   if (titleEl) titleEl.textContent = pageTitleFor(name, param);
@@ -140,6 +146,7 @@ function toggleTheme() {
 }
 
 function boot() {
+  setTranslator((el) => { if (store.state.settings.lang !== 'ar') return; translateTree(el); translateBlocks(el); translateMore(el); });
   document.addEventListener('click', (ev) => {
     const closer = ev.target.closest('[data-close]');
     if (closer) { closeSheet(); return; }

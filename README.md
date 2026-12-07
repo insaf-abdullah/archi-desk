@@ -12,7 +12,12 @@ No account. No server. Everything is stored in your own browser.
 
 Archi Desk is a single-page app that runs entirely on the device it is opened on. There is no backend, no sign-up, and no analytics. The first screen asks for a name, academic level, year and term dates, then hands you the desk.
 
-The interface is English with an Arabic switch. Switching to العربية flips the whole layout to right-to-left and translates the navigation, the shared actions and the body copy of Home, Projects, Tasks, Calendar and Critiques. The remaining modules are still English inside; see **Known limitations**.
+The interface is English with an Arabic switch. Switching to العربية flips the whole layout to right-to-left and translates the interface itself: navigation, buttons, chips, headings, subheads, empty states, form labels, placeholders, dropdown options, pop-up forms and their saved-messages, month and weekday names, and every module screen from Home to Settings. Numbers and ratios are kept left-to-right inside the Arabic line, and anything you type yourself keeps its own direction, so an English project name or a date you entered still reads exactly as you wrote it.
+
+What stays English in the Arabic interface, on purpose:
+- **Your own data.** Project names, task titles, critique text, skill names, book titles, goal and habit names, and anything you type are never translated. They are shown as entered, isolated with `dir="auto"`.
+- **The browser's date fields** in Settings show `mm/dd/yyyy`; that placeholder belongs to the browser's built-in date control, not to the app.
+- **The app name**, "Archi Desk", and the "ArchiDesk" mark.
 
 ## Install it like an app
 
@@ -66,7 +71,9 @@ So: use **Backup & data → Back up my data** regularly, and keep the JSON file 
 - `app/model.js` — derived data: progress, deadlines, urgency, streaks
 - `app/ui.js`, `app/forms.js`, `app/parts.js` — components, form builder, shared markup
 - `app/timer.js` — focus timer state machine
-- `app/i18n-ar.js` — Arabic body copy for the five translated modules
+- `app/i18n-ar.js` — Arabic body copy for the module screens
+- `app/i18n-ar-titles.js` — Arabic for page titles, subheads, eyebrows, labels and counted sentences
+- `app/i18n-ar-more.js` — Arabic for everything outside the page body: toasts, sheets and dialogs, form labels, placeholders, dropdown options, weekdays and months, and the right-to-left handling of numbers and ratios
 - `app/views/*.js` — one module per screen
 - `sw.js` — offline cache; network-first with a cache-busting fetch so a deploy reaches the app on the next load
 - `.github/workflows/pages.yml` — publishes to GitHub Pages on every push to `main`
@@ -97,7 +104,7 @@ Tested on the deployed build at https://insaf-abdullah.github.io/archi-desk/ in 
 ## Known limitations
 
 - **Storage is per browser and can be lost.** See the section above. Back up.
-- **Arabic is partial.** Navigation, shared actions and the body copy of Home, Projects, Tasks, Calendar and Critiques are translated; Reading, Theory, Skills, Language, Goals, Portfolio, Progress, Archive, Submissions, Focus, Backup and Settings are English inside (their labels and layout are RTL-ready, the copy is not translated yet).
+- **Arabic covers the interface, not your data.** All seventeen screens, the shell, the dialogs and the empty states are Arabic. What you type stays in whatever language you typed it, which is deliberate. Two known edges: a long English note inside a narrow Arabic card can still wrap awkwardly, and the browser's own date picker stays in the browser's locale.
 - **No sync.** Two devices mean two separate datasets, joined only by exporting and importing a backup.
 - **Dates are local to the device** and are not synced to any timezone service.
 - **No file storage.** Portfolio documentation stores text, not images; images stay in your browser or in your own files.

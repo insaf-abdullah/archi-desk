@@ -60,6 +60,8 @@ export const BLOCKS = {
   'Submissions list': 'قائمة التسليمات',
   'Practice log': 'سجل التدريب',
   'Today': 'اليوم',
+  'Spend less time deciding. More time drawing.': 'وقت أقل في التردد. وقت أكثر في الرسم.',
+  'A private workspace for architecture school: projects and phases, critiques, deadlines, skills, focus and progress. Everything stays on this device.': 'مساحة خاصة لدراسة العمارة: مشاريع ومراحل، ملاحظات ومواعيد، مهارات وتركيز وتقدّم. كل شيء يبقى على هذا الجهاز.',
   'This month': 'هذا الشهر',
   'Everything below is counted from records you made. No scores, no comparisons, no invented averages.': 'كل ما بالأسفل محسوب من سجلاتك. لا درجات، لا مقارنات، لا متوسطات مخترعة.',
   'There is no server and no account. This file is your only copy if the browser data goes.': 'لا خادم ولا حساب. هذا الملف نسختك الوحيدة إن ضاعت بيانات المتصفح.',
@@ -181,6 +183,7 @@ const NODES = {
   'Presentation files': 'ملفات العرض', 'Drawings': 'رسومات', 'Models': 'مجسمات',
   'Write what you have. Empty sections are honest; invented ones are not.': 'اكتب ما لديك. الأقسام الفارغة أصدق من المخترعة.',
   'Undated': 'بدون تاريخ', 'Updated': 'محدَّث', 'Saved': 'محفوظ', 'Note': 'ملاحظة',
+  'Tasks done': 'مهام منجزة', 'Projects archived': 'مشاريع مؤرشفة', 'Change': 'تغيير', 'No topics yet.': 'لا مواضيع بعد.',
   'Mon': 'الاثنين', 'Tue': 'الثلاثاء', 'Wed': 'الأربعاء', 'Thu': 'الخميس', 'Fri': 'الجمعة', 'Sat': 'السبت', 'Sun': 'الأحد',
   'Focus, last 14 days': 'التركيز، آخر 14 يوماً', 'Session log': 'سجل الجلسات', 'You': 'أنت',
   'Back up': 'نسخ احتياطي', 'Restore': 'استعادة', 'Spreadsheets': 'جداول', 'Storage': 'المساحة',
@@ -189,12 +192,19 @@ const NODES = {
   'Today against your target': 'اليوم مقابل هدفك', 'Theory': 'النظري', 'Subject': 'المادة',
   'No topics yet. Add the first one.': 'لا مواضيع بعد. أضف الأول.', 'Practice': 'التدريب',
   'Academic structure': 'الهيكل الدراسي', 'Look and language': 'المظهر واللغة', 'Term': 'الفصل',
+  'Open my desk': 'افتح مكتبي', 'Start with sample data': 'ابدأ ببيانات تجريبية',
+  'What should we call you?': 'بماذا نناديك؟', 'Academic level': 'المستوى الدراسي', 'Academic year': 'السنة الدراسية',
+  'Term starts': 'بداية الفصل', 'Term ends': 'نهاية الفصل',
+  'All of this is optional and editable later in Settings.': 'كل هذا اختياري ويمكن تعديله لاحقاً من الإعدادات.',
+  'No account. No email. No server.': 'لا حساب. لا بريد. لا خادم.', 'Your name': 'اسمك',
+  'e.g. Year 1, Masters': 'مثال: السنة الأولى، ماجستير', 'Welcome': 'مرحباً',
   'Your data': 'بياناتك', 'Appearance': 'المظهر', 'Danger zone': 'منطقة الخطر'
 };
 
 
 const RULES = [
   [/^(.+), in numbers$/, (m) => m[1] + '، بالأرقام'],
+  [/^(.+?) · (\d+) MIN$/, (m) => m[1] + ' · ' + m[2] + ' دقيقة'],
   [/^(\d+)\s+open$/, (m) => m[1] + ' مفتوح'],
   [/^(\d+)\s+open · (\d+)\s+submitted\..*/, (m) => m[1] + ' مفتوح · ' + m[2] + ' مُسلَّم.'],
   [/^(\d+)\s+in progress · (\d+)\s+finished · ([\d.]+)h queued\..*/, (m) => m[1] + ' قيد القراءة · ' + m[2] + ' منتهٍ · ' + m[3] + ' ساعة في الانتظار.'],

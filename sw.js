@@ -1,0 +1,31 @@
+/* Archi Desk service worker: cache the shell, never the data. */
+const CACHE = 'archidesk-v1';
+const ASSETS = [
+  './', './index.html', './manifest.webmanifest', './app/styles.css',
+  './app/app.js', './app/store.js', './app/db.js', './app/ui.js', './app/forms.js', './app/parts.js',
+  './app/model.js', './app/timer.js', './app/demo.js',
+  './app/views/home.js', './app/views/tasks.js', './app/views/projects.js', './app/views/calendar.js',
+  './app/views/focus.js', './app/views/critiques.js', './app/views/skills.js', './app/views/reading.js',
+  './app/views/goals.js', './app/views/progress.js', './app/views/misc.js',
+  './icons/icon.svg'
+];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()).catch(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  e.respondWith(
+    fetch(req).then((res) => {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+      return res;
+    }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+  );
+});

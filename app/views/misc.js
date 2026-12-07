@@ -1,5 +1,9 @@
 /* Archi Desk — Theory, language, submissions, portfolio. */
 import * as store from '../store.js';
+import { chipsHtml as themeChipsRaw } from '../theme.js';
+
+/* seven theme chips, shared with the header sheet */
+function themeChips(s) { return themeChipsRaw(s.lang || 'en', s.theme); }
 import * as model from '../model.js';
 import { esc, icon, today, fmtDate, pct, hours, toast, openSheet, closeSheet, sheetHead, confirmSheet, uid, addDays } from '../ui.js';
 import { openForm, projectOptions } from '../forms.js';
@@ -358,8 +362,7 @@ function pageSettings() {
     '</section>' +
     '<section class="card" style="margin-top:12px"><h3>Look and language</h3>' +
       '<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">' +
-        '<button class="chip' + (s.theme !== 'dark' ? ' on' : '') + '" type="button" data-set-theme="light">Light</button>' +
-        '<button class="chip' + (s.theme === 'dark' ? ' on' : '') + '" type="button" data-set-theme="dark">Dark</button>' +
+        themeChips(s) +
         '<span style="width:12px"></span>' +
         '<button class="chip' + (s.lang !== 'ar' ? ' on' : '') + '" type="button" data-set-lang="en">English</button>' +
         '<button class="chip' + (s.lang === 'ar' ? ' on' : '') + '" type="button" data-set-lang="ar">العربية</button>' +

@@ -192,10 +192,10 @@ export function openProjectForm(existing, onDone) {
     onSubmit: async (v) => {
       const isNew = !existing;
       const rec = Object.assign({}, p, {
-        title: v.title, course: v.course, status: v.status, start: v.start, due: v.due,
-        priority: v.priority, estHours: v.estHours === '' ? 0 : Number(v.estHours),
+        title: v.title, course: v.course, status: v.status || p.status || 'active', start: v.start, due: v.due,
+        priority: v.priority, estHours: v.estHours == null || v.estHours === '' ? 0 : Number(v.estHours),
         notes: v.notes, type: isNew ? v.type : p.type,
-        manualProgress: v.manualProgress === '' ? null : Number(v.manualProgress)
+        manualProgress: v.manualProgress == null || v.manualProgress === '' ? null : Number(v.manualProgress)
       });
       if (isNew) {
         rec.id = uid('prj');

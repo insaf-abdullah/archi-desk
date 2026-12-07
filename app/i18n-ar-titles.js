@@ -1,0 +1,29 @@
+/* Archi Desk — Arabic for page eyebrows, titles and subheads.
+   Page titles wrap their last words in <em>, so a text-node match misses them.
+   These are matched against the whole element text instead. */
+
+export const BLOCKS = {
+  'Home': 'الرئيسية',
+  'Projects': 'المشاريع',
+  'Tasks': 'المهام',
+  'Calendar': 'التقويم',
+  'Critiques': 'الملاحظات',
+  'The work itself': 'العمل نفسه',
+  'Everything in flight': 'كل ما هو قيد التنفيذ',
+  'Deadlines, crits, everything dated': 'المواعيد والمراجعات، كل ما له تاريخ',
+  'What they told you, kept': 'ما قالوه لك، محفوظ',
+  'Phases, tasks, critiques and documentation live inside each project.': 'المراحل والمهام والملاحظات والتوثيق داخل كل مشروع.',
+  'Estimates are yours; they get better with use.': 'التقديرات لك، وتتحسّن بالاستخدام.',
+  'Submissions you create elsewhere appear here too.': 'التسليمات التي تنشئها في مكان آخر تظهر هنا أيضاً.',
+  'Feedback gets lost in notebooks; this keeps the actions.': 'الملاحظات تضيع في الدفاتر؛ هنا تبقى الخطوات.',
+  'Mistakes you keep repeating, written once so they stop repeating.': 'أخطاء تتكرر، تُكتب مرة واحدة لتتوقف.',
+  'A short plan for today, then one tap into the first task.': 'خطة قصيرة لليوم، ثم نقرة واحدة إلى أول مهمة.'
+};
+
+export function translateBlocks(root) {
+  if (!root) return;
+  root.querySelectorAll('h1.page-title, p.page-sub, .page-head .eyebrow, .empty, .card > h3').forEach((el) => {
+    const whole = el.textContent.replace(/\s+/g, ' ').trim();
+    if (BLOCKS[whole]) el.textContent = BLOCKS[whole];
+  });
+}

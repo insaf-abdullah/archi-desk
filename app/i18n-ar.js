@@ -165,8 +165,20 @@ export const AR = {
   'A model at 1:200 explains more than a paragraph.': 'المجسّم بمقياس ١:٢٠٠ يشرح أكثر من فقرة.',
   'A drawing gets better in passes, not in one perfect line.': 'الرسم يتحسن بالمرور، لا بخط واحد مثالي.',
   'Decide the big move first. Detail later, always.': 'احسم الفكرة الكبرى أولاً، ثم التفاصيل.',
-  'The site is an argument. Make yours before you draw.': 'الموقع حجّة. اصنع حجّتك قبل أن ترسم.'
+  'The site is an argument. Make yours before you draw.': 'الموقع حجّة. اصنع حجّتك قبل أن ترسم.',
+  /* ---- eyebrows and page titles (titles are matched as one block, so <em> styling does not block the match) ---- */
+  'Home': 'الرئيسية',
+  'Projects': 'المشاريع',
+  'Tasks': 'المهام',
+  'Calendar': 'التقويم',
+  'Critiques': 'الملاحظات',
+  'The work itself': 'العمل نفسه',
+  'Everything in flight': 'كل ما هو قيد التنفيذ',
+  'Deadlines, crits, everything dated': 'المواعيد والمراجعات، كل ما له تاريخ',
+  'What they told you, kept': 'ما قالوه لك، محفوظ',
+  'Nothing here. Add a task, or change the filter.': 'لا شيء هنا. أضف مهمة أو غيّر التصنيف.'
 };
+
 
 const RULES = [
   [/(\d+) items? · ([\d.]+)h of estimated work\..*/, (m) => m[1] + ' عناصر · ' + m[2] + ' ساعة تقديرية.'],
@@ -196,6 +208,11 @@ const ATTRS = ['placeholder', 'aria-label', 'title'];
 
 export function translateTree(root) {
   if (!root) return;
+  // whole-block matches first: page titles carry <em> around their last words
+  root.querySelectorAll('h1.page-title, p.page-sub, .page-head .eyebrow').forEach((el) => {
+    const whole = el.textContent.replace(/\s+/g, ' ').trim();
+    if (AR[whole]) el.textContent = AR[whole];
+  });
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);

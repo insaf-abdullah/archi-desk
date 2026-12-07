@@ -90,7 +90,7 @@ export function render() {
 
   const stats =
     '<section class="grid g4" style="margin:14px 0">' +
-      '<div class="stat"><div class="n">' + st.doneToday + '<span class="dim" style="font-size:15px">/' + st.todayTotal + '</span></div><div class="l">' + esc(store.t('home.done')) + '</div></div>' +
+      '<div class="stat"><div class="n">' + st.doneToday + '<span class="frac">/' + st.todayTotal + '</span></div><div class="l">' + esc(store.t('home.done')) + '</div></div>' +
       '<div class="stat' + (st.overdue ? ' warn' : '') + '"><div class="n">' + openToday.length + '</div><div class="l">' + esc(store.t('home.left')) + '</div></div>' +
       '<div class="stat"><div class="n">' + hours(st.focusToday) + '</div><div class="l">' + esc(store.t('home.focus')) + '</div></div>' +
       '<div class="stat"><div class="n">' + model.streakAll() + '</div><div class="l">' + esc(store.t('home.streak')) + '</div></div>' +

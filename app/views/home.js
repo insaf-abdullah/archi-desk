@@ -1,7 +1,7 @@
 /* Archi Desk — Home dashboard: what should I do today? */
 import * as store from '../store.js';
 import * as model from '../model.js';
-import { esc, icon, fmtDate, today, relativeDay, pct, toast, openSheet, closeSheet, sheetHead, uid, hours, arNum } from '../ui.js';
+import { esc, icon, fmtDate, today, relativeDay, pct, toast, openSheet, closeSheet, sheetHead, uid, hours, arNum, ratio, seg } from '../ui.js';
 import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from '../parts.js';
 import { go, refresh } from '../app.js';
 import * as timer from '../timer.js';
@@ -16,6 +16,14 @@ const MOTIVATION = [
   'Critique is data, not judgement.',
   'Leave the desk with the next step written down.'
 ];
+
+/* Arabic durations read in minutes under three hours, like the mockup */
+function durAr(min) {
+  const m = Math.round(Number(min) || 0);
+  if (m < 180) return arNum(m) + ' \u062f';
+  const h = Math.round((m / 60) * 10) / 10;
+  return arNum(h % 1 === 0 ? h.toFixed(0) : h.toFixed(1)) + ' \u0633';
+}
 
 function greeting() {
   const h = new Date().getHours();
@@ -32,99 +40,99 @@ function dayIndex() {
 export function render() {
   const s = store.state.settings;
   const st = model.weekStats();
-  const __dl = model.deadlines().filter((d) => d.due >= today());
-  const next = __dl.find((d) => d.kind !== 'task') || __dl[0] || null;
-  const AR = store.state.settings.lang === 'ar';
+  const AR = s.lang === 'ar';
   const todays = model.tasksForDate(today());
   const openToday = todays.filter((t) => t.status !== 'done');
-  const wl = model.workload();
   const startedToday = s.dayStartedDate === today();
-  const name = s.name || 'there';
+  const name = s.name || (AR ? 'صديقتي' : 'there');
+  const clean = (t) => String(t || '').replace(/\s*\[(تجريبي|DEMO)\]\s*$/, '');
+
+  const __dl = model.deadlines().filter((d) => d.due >= today());
+  const next = __dl.find((d) => d.kind !== 'task') || __dl[0] || null;
+  const proj = model.focusProject();
 
   const hero =
-    '<section class="hero">' +
-      '<p class="eyebrow">' + esc(fmtDate(today(), { long: true })) + '</p>' +
-      '<h1>' + esc(greeting()) + ', <em>' + esc(name) + '</em>.</h1>' +
-      '<p class="page-sub" style="margin:6px 0 10px">' + esc(MOTIVATION[dayIndex()]) + '</p>' +
-      '<div class="chips">' +
-        (s.academicYear ? '<span class="chip sand">' + esc(s.academicYear) + '</span>' : '') +
-        (s.level ? '<span class="chip sand">' + esc(s.level) + '</span>' : '') +
-        '<span class="chip">' + esc(model.termLabel()) + '</span>' +
+    '<section class="hm-hero">' +
+      '<div class="hm-k">' + esc(greeting()) + '</div>' +
+      '<h1>' + esc(name) + '، <em>' + (AR ? 'يومك مبنيٌّ على ' : 'your day rests on ') +
+        '<bdi>' + arNum(openToday.length || 0) + '</bdi> ' + (AR ? 'مهام' : 'tasks') + '</em></h1>' +
+      (proj ? '<p class="hm-sub">' + seg(esc(clean(proj.course || '')), esc(clean(proj.title))) + '</p>' : '') +
+      '<div class="hm-chips">' +
+        '<span class="hl">' + esc(fmtDate(today(), { long: true })) + '</span>' +
+        '<span>' + esc(model.termLabel()) + '</span>' +
+        (s.level ? '<span>' + esc(s.level) + '</span>' : '') +
       '</div>' +
     '</section>';
 
-  const dl = next
+  const quick =
+    '<section class="hm-quick">' +
+      '<button type="button" class="qa" data-add-task="1"><i>' + icon('plus') + '</i><span>' + (AR ? 'مهمة' : 'Task') + '</span></button>' +
+      '<button type="button" class="qa" data-add-sub="1"><i>' + icon('submissions') + '</i><span>' + (AR ? 'تسليم' : 'Submission') + '</span></button>' +
+      '<button type="button" class="qa" data-add-lesson="1"><i>' + icon('critique') + '</i><span>' + (AR ? 'ملاحظة' : 'Note') + '</span></button>' +
+    '</section>';
+
+  const dead = next
     ? (() => {
         const u = model.urgencyOf(next.due);
-        const tone = u.level === 'hot' ? 'terra' : u.level === 'mid' ? 'sand' : 'olive';
-        return '<section class="card next-dl">' +
-          '<div class="spread"><span class="k">' + esc(store.t('home.nextDeadline')) + '</span><span class="chip ' + tone + '">' + esc(u.label) + '</span></div>' +
-          '<div class="t">' + esc(next.title) + '</div>' +
-          '<div class="chips" style="margin-bottom:10px">' +
-            '<span class="chip">' + esc(fmtDate(next.due, { long: true })) + '</span>' +
-            (next.course ? '<span class="chip sand">' + esc(next.course) + '</span>' : '') +
-            (next.time ? '<span class="chip sand">' + esc(next.time) + '</span>' : '') +
-          '</div>' +
-          '<div class="kv tiny muted"><span>Countdown</span><span class="countdown">' +
-            (u.days < 0 ? (AR ? 'متأخر ' + arNum(Math.abs(u.days)) + ' يومًا' : Math.abs(u.days) + ' days overdue') : u.days === 0 ? (AR ? 'تسليم اليوم' : 'due today') : (AR ? 'باقي ' + arNum(u.days) + ' أيام' : u.days + ' days left')) + '</span></div>' +
-          (next.pct != null ? '<div class="bar ' + (next.pct >= 70 ? 'olive' : next.pct >= 35 ? '' : 'terra') + '" style="margin-top:8px"><i style="width:' + next.pct + '%"></i></div><div class="tiny dim">' + (AR ? 'جاهز ' + arNum(next.pct) + '٪' : next.pct + '% ready') + '</div>' : '') +
-          '<div class="row" style="margin-top:12px;gap:8px">' +
-            '<button class="btn sm primary" type="button" data-open-deadline="' + esc(next.kind) + '" data-id="' + esc(next.id) + '" data-param="' + esc(next.param || '') + '">' + esc(store.t('common.openBtn')) + '</button>' +
-            '<button class="btn sm" type="button" data-add-task="1">Add a task</button>' +
+        const days = u.days;
+        const pill = days < 0 ? (AR ? 'متأخر ' + arNum(Math.abs(days)) + ' أيام' : Math.abs(days) + 'd late')
+          : days === 0 ? (AR ? 'اليوم' : 'Today')
+          : (AR ? arNum(days) + ' أيام' : days + 'd');
+        return '<section class="hm-dead">' +
+          '<div class="ring" style="--p:' + (next.pct == null ? 0 : next.pct) + '"><i>' + arNum(next.pct == null ? 0 : next.pct) + '٪</i></div>' +
+          '<div class="hm-dtxt">' +
+            '<div class="lbl">' + esc(store.t('home.nextDeadline')) + '</div>' +
+            '<h3>' + esc(clean(next.title)) + '</h3>' +
+            '<div class="meta"><span class="pill">' + esc(pill) + '</span>' + seg(esc(fmtDate(next.due, { long: true })), next.course ? esc(clean(next.course)) : '') + '</div>' +
+            '<button class="hm-open" type="button" data-open-deadline="' + esc(next.kind) + '" data-id="' + esc(next.id) + '" data-param="' + esc(next.param || '') + '">' + (AR ? 'افتح' : 'Open') + '</button>' +
           '</div>' +
         '</section>';
       })()
-    : '<section class="card"><div class="k tiny dim" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">' + esc(store.t('home.nextDeadline')) + '</div>' +
-      '<p class="muted" style="margin:8px 0 12px">' + esc(store.t('home.none')) + '</p>' +
-      '<button class="btn sm" type="button" data-new-project="1">Create a project</button></section>';
+    : '<section class="hm-dead"><div class="hm-dtxt"><div class="lbl">' + esc(store.t('home.nextDeadline')) + '</div><p class="hm-sub">' + esc(store.t('home.none')) + '</p></div>' +
+      '<button class="hm-open" type="button" data-new-project="1">' + (AR ? 'أنشئ مشروعًا' : 'New project') + '</button></section>';
 
-  const startBlock = startedToday
-    ? '<section class="card" style="border-color:var(--olive)">' +
-        '<div class="spread"><div><div class="tiny dim" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">' + esc(store.t('home.dayStarted')) + '</div>' +
-        '<div style="font-weight:700;margin-top:2px">' + esc(s.dayStartedTime || '') + ' · ' + (AR ? arNum(openToday.length) + ' مفتوحة اليوم' : openToday.length + ' open today') + '</div></div>' +
-        '<div class="ring" style="--p:' + pct(st.doneToday, Math.max(1, st.todayTotal)) + '"><span>' + pct(st.doneToday, Math.max(1, st.todayTotal)) + (AR ? arNum(pct(st.doneToday, Math.max(1, st.todayTotal))) + '٪' : pct(st.doneToday, Math.max(1, st.todayTotal)) + '%') + '</span></div></div>' +
-        '<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap">' +
-          '<button class="btn sm primary" type="button" data-start-day="1">' + esc(store.t('home.begin')) + '</button>' +
-          '<button class="btn sm" type="button" data-end-day="1">' + esc(store.t('home.endDay')) + '</button>' +
-        '</div>' +
-      '</section>'
-    : '<button class="btn primary block lg" type="button" data-start-day="1" style="margin-bottom:14px">' + icon('play') + ' ' + esc(store.t('home.startDay')) + '</button>';
-
+  const donePct = pct(st.doneToday, Math.max(1, st.todayTotal));
+  const focusGoal = Math.max(1, Number(s.focusTarget) || 120);
+  const focusPct = Math.min(100, Math.round((st.focusToday / focusGoal) * 100));
+  const streak = model.streakAll();
   const stats =
-    '<section class="grid g4" style="margin:14px 0">' +
-      '<div class="stat"><div class="n"><bdi>' + arNum(st.doneToday) + '</bdi><span class="frac"> ' + esc(store.t('home.of')) + ' <bdi>' + arNum(st.todayTotal) + '</bdi></span></div><div class="l">' + esc(store.t('home.done')) + '</div></div>' +
-      '<div class="stat' + (st.overdue ? ' warn' : '') + '"><div class="n">' + arNum(openToday.length) + '</div><div class="l">' + esc(store.t('home.left')) + '</div></div>' +
-      '<div class="stat"><div class="n">' + hours(st.focusToday) + '</div><div class="l">' + esc(store.t('home.focus')) + '</div></div>' +
-      '<div class="stat"><div class="n">' + arNum(model.streakAll()) + '</div><div class="l">' + esc(store.t('home.streak')) + '</div></div>' +
+    '<section class="hm-stats">' +
+      '<div class="st"><div class="v"><bdi>' + arNum(st.doneToday) + '</bdi><span class="sep">' + (AR ? 'من' : 'of') + '</span><bdi>' + arNum(st.todayTotal) + '</bdi></div><div class="n">' + (AR ? 'مهام اليوم' : 'Today') + '</div><div class="bar"><i style="width:' + donePct + '%"></i></div></div>' +
+      '<div class="st"><div class="v">' + arNum(st.focusToday >= 60 ? Math.round(st.focusToday / 60 * 10) / 10 : st.focusToday) + '<small>' + (st.focusToday >= 60 ? (AR ? 'س' : 'h') : (AR ? 'د' : 'm')) + '</small></div><div class="n">' + (AR ? 'تركيز اليوم' : 'Focus') + '</div><div class="bar"><i style="width:' + focusPct + '%"></i></div></div>' +
+      '<div class="st"><div class="v">' + arNum(streak) + '<small>' + (AR ? 'أيام' : 'd') + '</small></div><div class="n">' + (AR ? 'السلسلة' : 'Streak') + '</div><div class="bar"><i style="width:' + Math.min(100, streak * 14) + '%"></i></div></div>' +
     '</section>';
 
-  const tasksCard =
-    '<section class="card">' +
-      '<div class="spread"><h3>' + esc(store.t('home.today')) + '</h3>' +
-      '<button class="btn sm ghost" type="button" data-add-task="1">' + icon('plus') + ' ' + esc(store.t('common.add')) + '</button></div>' +
+  const tilesDef = [
+    ['projects', AR ? 'المشاريع' : 'Projects', 'a'],
+    ['tasks', AR ? 'المهام' : 'Tasks', 'b'],
+    ['reading', AR ? 'القراءة' : 'Reading', 'c'],
+    ['skills', AR ? 'المهارات' : 'Skills', 'd']
+  ];
+  const tiles =
+    '<div class="hm-sechd"><b>' + (AR ? 'أقسامي' : 'My sections') + '</b><button type="button" class="hm-all" data-route="projects">' + (AR ? 'عرض الكل' : 'See all') + '</button></div>' +
+    '<section class="hm-tiles">' +
+      tilesDef.map(([route, label, g]) =>
+        '<button type="button" class="tile t-' + g + '" data-route="' + route + '"><i>' + icon(route === 'projects' ? 'projects' : route === 'tasks' ? 'check' : route === 'reading' ? 'reading' : 'skills') + '</i><b>' + esc(label) + '</b></button>'
+      ).join('') +
+    '</section>';
+
+  const focusMin = 25;
+  const tasks =
+    '<section class="hm-tasks">' +
+      '<div class="hd"><b>' + esc(store.t('home.today')) + '</b>' + seg(arNum(openToday.length) + ' ' + (AR ? 'مهام' : 'tasks'), hours(openToday.reduce((n, t) => n + (Number(t.estMin) || 0), 0))) + '</div>' +
       (todays.length
-        ? '<div class="list" style="margin-top:6px">' + todays.sort((a, b) => (a.status === 'done') - (b.status === 'done')).map((t) => taskRow(t)).join('') + '</div>'
-        : '<div class="empty" style="margin-top:10px">' + esc(store.t('home.noTasks')) + '</div>') +
-      (st.overdue ? '<div class="divider"></div><div class="tiny" style="color:var(--terra);font-weight:700">' + '\u200E' + st.overdue + ' overdue from earlier days · <button class="btn sm ghost" type="button" data-route="tasks" style="min-height:0;padding:0;text-decoration:underline">review</button></div>' : '') +
+        ? '<div class="list">' + todays.slice().sort((a, b) => (a.status === 'done') - (b.status === 'done')).map((t) => taskRow(t)).join('') + '</div>'
+        : '<div class="empty">' + esc(store.t('home.noTasks')) + '</div>') +
+      '<div class="tfoot"><span>' + (st.overdue ? arNum(st.overdue) + ' ' + (AR ? 'متأخرة من أيام سابقة' : 'overdue') : (startedToday ? esc(store.t('home.dayStarted')) : esc(store.t('home.startDay')))) + '</span>' +
+        '<button type="button" class="hm-all" data-route="tasks">' + (AR ? 'كل المهام' : 'All tasks') + '</button></div>' +
+      '<div class="focusbar">' +
+        '<div><div class="fb-l">' + (AR ? 'تركيز اليوم' : 'Focus today') + '</div><div class="fb-v">' + (AR ? durAr(st.focusToday) : hours(st.focusToday)) + ' ' + (AR ? 'من' : 'of') + ' ' + arNum(Math.round(focusGoal / 60)) + ' ' + (AR ? 'ساعة' : 'h') + '</div></div>' +
+        '<div class="fb-track"><i style="width:' + focusPct + '%"></i></div>' +
+        '<button type="button" class="fb-btn" data-start-day="1">' + (AR ? 'ابدأ ' + arNum(focusMin) + ' د' : 'Start ' + focusMin + 'm') + '</button>' +
+      '</div>' +
     '</section>';
 
-  const wlCard =
-    '<section class="card">' +
-      '<div class="spread"><h3>' + esc(store.t('home.workload')) + '</h3><span class="chip ' + (wl.tone === 'hot' ? 'terra' : wl.tone === 'mid' ? 'sand' : 'olive') + '">' + esc(wl.level) + '</span></div>' +
-      '<p class="muted tiny" style="margin:8px 0 0">' + esc(wl.why) + '</p>' +
-      '<p class="tiny dim" style="margin:6px 0 0">An estimate from your own task hours, not a prediction.</p>' +
-    '</section>';
-
-  const upcoming = model.deadlines().filter((d) => d.due >= today()).slice(0, 3);
-  const upCard = upcoming.length
-    ? '<section class="card"><div class="spread"><h3>Coming up</h3><button class="btn sm ghost" type="button" data-route="calendar">Calendar</button></div>' +
-      '<div class="list" style="margin-top:4px">' + upcoming.map((d) =>
-        '<div class="li"><span class="body"><span class="ttl">' + esc(d.title) + '</span>' +
-        '<span class="meta"><span>' + esc(fmtDate(d.due, { long: true })) + '</span><span>·</span><span>' + esc(relativeDay(d.due)) + '</span>' +
-        (d.course ? '<span>·</span><span>' + esc(d.course) + '</span>' : '') + '</span></span></div>').join('') + '</div></section>'
-    : '';
-
-  return hero + dl + startBlock + stats + tasksCard + '<div class="grid g2" style="margin-top:14px">' + wlCard + upCard + '</div>';
+  return hero + quick + dead + stats + tiles + tasks;
 }
 
 function openStartDay() {

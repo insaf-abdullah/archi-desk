@@ -256,12 +256,15 @@ const RULES = [
 ];
 
 function arText(s) {
-  const t = s.trim();
+  // a leading bidi mark must not stop a match
+  const lead = (s.match(/^[\u200E\u200F]*/) || [''])[0];
+  const body = s.slice(lead.length);
+  const t = body.trim();
   if (!t) return null;
-  if (MORE[t]) return s.replace(t, MORE[t]);
+  if (MORE[t]) return lead + body.replace(t, MORE[t]);
   for (const [re, fn] of RULES) {
     const m = t.match(re);
-    if (m) return s.replace(t, fn(m));
+    if (m) return lead + body.replace(t, fn(m));
   }
   return null;
 }

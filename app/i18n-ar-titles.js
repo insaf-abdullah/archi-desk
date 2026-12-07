@@ -175,7 +175,7 @@ const NODES = {
   'Work start': 'بداية العمل', 'Work end': 'نهاية العمل', 'Daily target': 'الهدف اليومي', 'Minutes a day': 'دقائق يومياً',
   'Format': 'الصيغة', 'New words': 'كلمات جديدة', 'Vocabulary': 'المفردات', 'Speaking': 'التحدث',
   'Listening': 'الاستماع', 'Writing': 'الكتابة', 'Studying': 'الدراسة', 'Log language practice': 'سجّل تدريب اللغة',
-  'Practice': 'التدريب', 'Practice type': 'نوع التدريب', 'Target saved': 'حُفظ الهدف',
+  'Practice': 'التدريب', 'Nothing linked. Pick a task or a project.': 'لا شيء مرتبط. اختر مهمة أو مشروعاً.', 'Reset': 'تصفير', 'FOCUS': 'تركيز', 'BREAK': 'استراحة', 'Long break': 'استراحة طويلة', 'Practice type': 'نوع التدريب', 'Target saved': 'حُفظ الهدف',
   'Nothing logged this week.': 'لا شيء مسجّل هذا الأسبوع.', 'English': 'الإنجليزية', 'Digital': 'رقمي',
   'Architectural drawings': 'رسومات معمارية', 'Drawing files': 'ملفات الرسم', 'Model files': 'ملفات المجسمات',
   'Presentation files': 'ملفات العرض', 'Drawings': 'رسومات', 'Models': 'مجسمات',
@@ -229,7 +229,9 @@ export function translateBlocks(root) {
   if (!root) return;
   root.querySelectorAll('h1.page-title, p.page-sub, .page-head .eyebrow, .empty, .card > h3, .sheet-head h2').forEach((el) => {
     const whole = el.textContent.replace(/\s+/g, ' ').trim();
-    if (BLOCKS[whole]) el.textContent = BLOCKS[whole];
+    if (BLOCKS[whole]) { el.textContent = BLOCKS[whole]; return; }
+    const wholeAr = arText(whole);
+    if (wholeAr != null) el.textContent = wholeAr;
   });
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
   const nodes = [];

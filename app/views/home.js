@@ -1,10 +1,10 @@
 /* Archi Desk — Home dashboard: what should I do today? */
-import * as store from './store.js';
-import * as model from './model.js';
-import { esc, icon, fmtDate, today, relativeDay, pct, toast, openSheet, closeSheet, sheetHead, uid, hours } from './ui.js';
-import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from './parts.js';
-import { go, refresh } from './app.js';
-import * as timer from './timer.js';
+import * as store from '../store.js';
+import * as model from '../model.js';
+import { esc, icon, fmtDate, today, relativeDay, pct, toast, openSheet, closeSheet, sheetHead, uid, hours } from '../ui.js';
+import { taskRow, openTaskForm, toggleTask, deleteTaskSheet, emptyBox } from '../parts.js';
+import { go, refresh } from '../app.js';
+import * as timer from '../timer.js';
 
 const MOTIVATION = [
   'A drawing gets better in passes, not in one perfect line.',

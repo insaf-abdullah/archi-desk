@@ -117,7 +117,10 @@ export function render() {
   }
   if (view) {
     try {
-      if (store.state.settings.lang === 'ar') { translateTree(view); translateBlocks(view); translateMore(view); translateMore(document.body); }
+      if (store.state.settings.lang === 'ar') {
+        translateTree(view); translateBlocks(view); translateMore(view); translateMore(document.body);
+        isolateData(view);
+      }
       $$('[data-i18n]').forEach((el) => { const k = el.getAttribute('data-i18n'); const v = store.t(k, ''); if (v) el.textContent = v; });
     } catch (e) {}
   }
@@ -129,6 +132,20 @@ export function render() {
   if (!param) window.scrollTo({ top: 0 });
   const menuBtn = $('#menuBtn');
   if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+}
+
+
+/* User-entered text keeps its own direction: an English title inside an Arabic
+   screen is isolated with dir="auto" so numbers and word order stay as typed. */
+const AR_RE = /[\u0600-\u06FF]/;
+function isolateData(root) {
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll('h1,h2,h3,h4,p,span,div,li,td,th,em,strong,small,label,a').forEach((el) => {
+    if (el.children.length) return;
+    const t = (el.textContent || '').trim();
+    if (!t || AR_RE.test(t) || !/[A-Za-z]/.test(t)) return;
+    if (!el.hasAttribute('dir')) el.setAttribute('dir', 'auto');
+  });
 }
 
 const TITLE_KEYS = { onboarding: 'Welcome', projects: 'Projects', home: 'Home', tasks: 'Tasks', calendar: 'Calendar', focus: 'Focus timer', submissions: 'Submissions', critiques: 'Critiques', reading: 'Reading', theory: 'Theory', skills: 'Skills', language: 'Language', goals: 'Goals & habits', portfolio: 'Portfolio', progress: 'Progress', archive: 'Archive', backup: 'Backup & data', settings: 'Settings' };
@@ -146,7 +163,7 @@ function toggleTheme() {
 }
 
 function boot() {
-  setTranslator((el) => { if (store.state.settings.lang !== 'ar') return; translateTree(el); translateBlocks(el); translateMore(el); });
+  setTranslator((el) => { if (store.state.settings.lang !== 'ar') return; translateTree(el); translateBlocks(el); translateMore(el); isolateData(el); });
   document.addEventListener('click', (ev) => {
     const closer = ev.target.closest('[data-close]');
     if (closer) { closeSheet(); return; }

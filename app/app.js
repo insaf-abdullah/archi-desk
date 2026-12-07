@@ -16,6 +16,7 @@ import * as goals from './views/goals.js';
 import * as progress from './views/progress.js';
 import * as misc from './views/misc.js';
 import { restoreTimer } from './timer.js';
+import { normalize as normalizeTheme, metaColor, rowsHtml as themeRows } from './theme.js';
 
 const ROUTES = {
   home: { title: 'Home', mod: home },
@@ -62,11 +63,12 @@ export function refresh() { render(); }
 
 function applyTheme() {
   const s = store.state.settings;
-  document.documentElement.setAttribute('data-theme', s.theme === 'dark' ? 'dark' : 'light');
+  const id = normalizeTheme(s.theme);
+  document.documentElement.setAttribute('data-theme', id);
   document.documentElement.lang = s.lang === 'ar' ? 'ar' : 'en';
   document.documentElement.dir = s.lang === 'ar' ? 'rtl' : 'ltr';
   const meta = document.querySelector('meta[name=theme-color]');
-  if (meta) meta.setAttribute('content', s.theme === 'dark' ? '#141413' : '#faf7f1');
+  if (meta) meta.setAttribute('content', metaColor(id));
 }
 
 function buildNav(current) {
@@ -165,10 +167,33 @@ function pageTitleFor(name, param) {
   return store.t(key, fallback);
 }
 
-function toggleTheme() {
-  const next = store.state.settings.theme === 'dark' ? 'light' : 'dark';
-  store.setSettings({ theme: next }).then(() => { applyTheme(); render(); });
+/* one tap from the header opens the theme sheet; the choice is saved on this device */
+function openThemeSheet() {
+  import('./ui.js').then(({ openSheet, sheetHead }) => {
+    const lang = store.state.settings.lang;
+    const ar = lang === 'ar';
+    const panel = openSheet(
+      sheetHead(ar ? 'المظهر' : 'Theme', ar ? 'سبعة مظاهر · يُحفظ على هذا الجهاز' : 'Seven themes · saved on this device') +
+      themeRows(lang, store.state.settings.theme) +
+      '<p class="tiny dim" style="margin:14px 2px 0;text-align:center">' +
+        (ar ? 'نفس المفتاح متاح في الإعدادات' : 'The same switch lives in Settings') + '</p>'
+    );
+    panel.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-set-theme]');
+      if (!b) return;
+      const id = b.getAttribute('data-set-theme');
+      store.setSettings({ theme: id }).then(() => {
+        applyTheme();
+        panel.querySelectorAll('[data-set-theme]').forEach((el) => {
+          const on = el.getAttribute('data-set-theme') === normalizeTheme(id);
+          el.classList.toggle('on', on);
+          el.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      });
+    });
+  });
 }
+function toggleTheme() { openThemeSheet(); }
 
 function boot() {
   setTranslator((el) => { if (store.state.settings.lang !== 'ar') return; translateTree(el); translateBlocks(el); translateMore(el); isolateData(el); });
